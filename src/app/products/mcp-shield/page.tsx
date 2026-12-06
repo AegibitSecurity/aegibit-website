@@ -7,9 +7,8 @@ import { DownloadStats } from "@/components/shared/DownloadStats";
 import { Shield, ExternalLink, ArrowRight, Eye, Lock, Search } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "AEGIBIT MCP Shield, Security for the Model Context Protocol",
-  description:
-    "Open-source security scanner and runtime firewall for Model Context Protocol (MCP) servers. Detects tool poisoning, prompt injection, hidden-Unicode steganography, secret exposure, and unsafe stdio launch patterns. MIT licensed. Built after Anthropic's April 2026 MCP-RCE disclosure.",
+  title: "MCP Shield: Security Tools for MCP Servers",
+  description: "Explore MCP Shield, AEGIBIT’s open-source security tooling for Model Context Protocol servers. Review checks, source code and supported features.",
   keywords: [
     "AEGIBIT MCP Shield",
     "MCP security",

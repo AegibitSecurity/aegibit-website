@@ -45,9 +45,8 @@ const REGISTER_URL = "https://cortex.aegibit.com/register";
 const ANDROID_VERSION = "1.1.0";
 
 export const metadata: Metadata = buildMetadata({
-  title: "AEGIBIT Cortex: AI CRM, GST Invoicing, HRMS, Payroll & Excel Automation",
-  description:
-    "AEGIBIT Cortex is an AI-powered, multi-tenant business platform: CRM and sales pipeline, CPQ and GST invoicing, accounts-payable, full HRMS with India-compliant payroll (PF/ESI/Professional Tax), attendance with GPS and selfie, approvals, a WhatsApp support inbox, and an Excel & Data Engine that learns your monthly spreadsheet workflow, reconciles ledger against bank exactly, and explains every number. Runs in any browser, plus offline mobile. Start free. Powered by AEGIBIT.",
+  title: "Cortex: CRM, HR and Business Workflows",
+  description: "Explore Cortex for CRM, quotations, attendance, workforce operations and business reporting. Discuss modules, deployment and support with AEGIBIT.",
   path: PAGE_PATH,
   keywords: [
     "AI CRM",

@@ -219,12 +219,12 @@ export default function PricingPage() {
                 )}
 
                 <div className="mb-6">
-                  <h3
+                  <h2
                     className="text-xl font-medium mb-2"
                     style={{ color: "#fff" }}
                   >
                     {p.name}
-                  </h3>
+                  </h2>
                   <p className="text-sm leading-relaxed" style={{ color: "#A1A1AA" }}>
                     {p.desc}
                   </p>

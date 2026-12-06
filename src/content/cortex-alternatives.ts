@@ -78,9 +78,8 @@ export const cortexAlternatives: CortexAlternative[] = [
   {
     slug: "keka",
     name: "Keka",
-    title: "AEGIBIT Cortex vs Keka: All-in-One Business OS vs HR-Only, 2026",
-    metaDescription:
-      "Keka alternative for Indian SMBs. AEGIBIT Cortex matches Keka's India payroll (PF/ESI/PT), attendance and leave, then adds CRM, GST invoicing, accounts-payable and an AI copilot in one platform. Start free.",
+    title: "Cortex vs Keka: Compare Business Workflows",
+    metaDescription: "Compare Cortex and Keka for workforce and business workflows. Review scope, deployment and support requirements before choosing software.",
     targetKeywords: ["keka alternative", "keka vs cortex", "best hrms for indian smbs", "affordable hrms india", "keka alternative for small business"],
     intro:
       "Keka is a well-known Indian HR and payroll platform. AEGIBIT Cortex covers the same statutory payroll, attendance and leave, and goes further - it runs your sales, invoicing and finance too, so an SMB does not need separate subscriptions for each.",
@@ -90,9 +89,8 @@ export const cortexAlternatives: CortexAlternative[] = [
   {
     slug: "greythr",
     name: "greytHR",
-    title: "AEGIBIT Cortex vs greytHR: Business OS vs Payroll Tool, 2026",
-    metaDescription:
-      "greytHR alternative for Indian SMBs. AEGIBIT Cortex delivers the same India-compliant payroll (PF/ESI/PT), attendance and leave as greytHR, plus CRM, GST invoicing, accounts-payable and AI - one platform, SMB pricing. Start free.",
+    title: "Cortex vs greytHR: Compare Business Workflows",
+    metaDescription: "Compare Cortex and greytHR for workforce and business workflows. Review scope, deployment and support requirements before choosing software.",
     targetKeywords: ["greythr alternative", "greythr vs cortex", "hrms with payroll and crm", "affordable attendance app india", "greythr alternative small business"],
     intro:
       "greytHR is a popular payroll and compliance tool for Indian businesses. AEGIBIT Cortex matches its PF/ESI/PT payroll, attendance and leave, and adds the rest of the business - CRM, GST invoicing, accounts-payable and an AI copilot - in a single login.",
@@ -102,9 +100,8 @@ export const cortexAlternatives: CortexAlternative[] = [
   {
     slug: "darwinbox",
     name: "Darwinbox",
-    title: "AEGIBIT Cortex vs Darwinbox: Affordable Business OS for SMBs, 2026",
-    metaDescription:
-      "Darwinbox alternative for Indian SMBs. Darwinbox targets large enterprises; AEGIBIT Cortex gives growing businesses India payroll, attendance, CRM, GST invoicing and accounts-payable in one affordable platform. Start free.",
+    title: "Cortex vs Darwinbox: Compare Business Workflows",
+    metaDescription: "Compare Cortex and Darwinbox for workforce and business workflows. Review scope, deployment and support requirements before choosing software.",
     targetKeywords: ["darwinbox alternative", "darwinbox vs cortex", "affordable hrms for sme", "business management software india", "darwinbox alternative for smb"],
     intro:
       "Darwinbox is an enterprise HR suite. For a small or growing Indian business that wants enterprise-grade payroll and attendance without enterprise pricing - and that also needs CRM, invoicing and finance - AEGIBIT Cortex is the right-sized, all-in-one alternative.",
@@ -114,9 +111,8 @@ export const cortexAlternatives: CortexAlternative[] = [
   {
     slug: "pocket-hrms",
     name: "Pocket HRMS",
-    title: "AEGIBIT Cortex vs Pocket HRMS: HR plus the Whole Business, 2026",
-    metaDescription:
-      "Pocket HRMS alternative for Indian SMBs. AEGIBIT Cortex matches Pocket HRMS payroll (PF/ESI/PT), attendance and leave, and adds CRM, GST invoicing, accounts-payable and an AI copilot in one platform. Start free.",
+    title: "Cortex vs Pocket HRMS: Compare Business Workflows",
+    metaDescription: "Compare Cortex and Pocket HRMS for workforce and business workflows. Review scope, deployment and support requirements before choosing software.",
     targetKeywords: ["pocket hrms alternative", "pocket hrms vs cortex", "all in one hrms india", "hrms and accounting software", "pocket hrms alternative smb"],
     intro:
       "Pocket HRMS handles HR and payroll for Indian SMBs. AEGIBIT Cortex covers the same ground - statutory payroll, attendance, leave - and unifies it with sales, invoicing and finance, so your team works from one system instead of many.",
@@ -126,9 +122,8 @@ export const cortexAlternatives: CortexAlternative[] = [
   {
     slug: "razorpayx-payroll",
     name: "RazorpayX Payroll",
-    title: "AEGIBIT Cortex vs RazorpayX Payroll: Full HRMS + Business OS, 2026",
-    metaDescription:
-      "RazorpayX Payroll alternative for Indian SMBs. AEGIBIT Cortex does PF/ESI/PT payroll like RazorpayX, plus full HRMS, attendance with geofence and selfie, CRM, GST invoicing and accounts-payable. Start free.",
+    title: "Cortex vs RazorpayX Payroll: Compare Business Workflows",
+    metaDescription: "Compare Cortex and RazorpayX Payroll for workforce and business workflows. Review scope, deployment and support requirements before choosing software.",
     targetKeywords: ["razorpayx payroll alternative", "razorpayx vs cortex", "payroll and hrms software india", "best payroll software for small business india", "razorpayx payroll alternative"],
     intro:
       "RazorpayX Payroll automates salary runs and statutory filing. AEGIBIT Cortex covers payroll too, then adds the full HRMS - attendance with geofence and selfie, leave, approvals - and the rest of the business: CRM, GST invoicing and accounts-payable.",

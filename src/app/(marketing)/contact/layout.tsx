@@ -9,8 +9,7 @@ import { buildMetadata } from "@/lib/seo";
  */
 export const metadata: Metadata = buildMetadata({
   title: "Contact AEGIBIT: Talk to a Founder",
-  description:
-    "Get in touch with AEGIBIT, a cybersecurity-first web, app, and software company in Kolkata. Email contact@aegibit.com or start a project. Straight answers, honest scope.",
+  description: "Discuss software, website or workflow requirements with AEGIBIT in Kolkata. Share your project scope, users and timeline, or email contact@aegibit.com.",
   path: "/contact",
   keywords: [
     "contact AEGIBIT",

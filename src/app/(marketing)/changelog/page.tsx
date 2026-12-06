@@ -28,9 +28,8 @@ import { TrackedLink } from "@/components/shared/TrackedLink";
  */
 
 export const metadata: Metadata = {
-  title: "AEGIBIT Changelog, What shipped, when",
-  description:
-    "Public ship log for AEGIBIT, every meaningful change to the website, the platform, and the open-source products. Each entry links to the merged pull request so the work is verifiable.",
+  title: "Website and Product Changelog",
+  description: "Read AEGIBIT’s public change history for the website and product surfaces, including features, fixes and improvements.",
   alternates: { canonical: "/changelog" },
   openGraph: {
     title: "AEGIBIT Changelog",
@@ -275,12 +274,12 @@ export default function ChangelogPage() {
                       </span>
                     </div>
                     <div>
-                      <h3
+                      <h2
                         className="font-medium mb-2"
                         style={{ fontSize: "1.05rem", color: "#fff", lineHeight: 1.4 }}
                       >
                         {e.title}
-                      </h3>
+                      </h2>
                       <p
                         style={{
                           color: "#A1A1AA",

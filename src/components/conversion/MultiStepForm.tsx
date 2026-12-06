@@ -136,7 +136,7 @@ export function MultiStepForm({ source = "contact", onSuccess }: Props) {
   }
 
   return (
-    <div className="w-full">
+    <div className="w-full min-h-[340px]">
       {/* Progress bar */}
       <div className="flex items-center gap-2 mb-8">
         {[1, 2, 3].map((s) => (
@@ -150,7 +150,7 @@ export function MultiStepForm({ source = "contact", onSuccess }: Props) {
       </div>
 
       <form onSubmit={step === 3 ? submit : (e) => { e.preventDefault(); next(); }}>
-        <AnimatePresence mode="wait" custom={dir}>
+        <AnimatePresence initial={false} mode="wait" custom={dir}>
           {step === 1 && (
             <motion.div key="step1" custom={dir} variants={slideVariants} initial="enter" animate="center" exit="exit"
               transition={{ duration: 0.25, ease: "easeOut" }}>
@@ -159,7 +159,7 @@ export function MultiStepForm({ source = "contact", onSuccess }: Props) {
               <div className="space-y-1.5">
                 <input
                   aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "contact-email-error" : undefined} aria-label="Work email" autoComplete="email" maxLength={200} type="email" value={data.email} onChange={(e) => set("email", e.target.value)}
-                  placeholder="you@company.com" autoFocus
+                  placeholder="you@company.com"
                   className="w-full bg-[rgba(255,255,255,0.04)] border border-[rgba(255,255,255,0.08)] text-white placeholder:text-[#A1A1AA] focus:border-[rgba(249,115,22,0.5)] rounded-md px-4 py-3 text-base outline-none transition-colors"
                 />
                 {errors.email && <p id="contact-email-error" role="alert" className="text-[#FCA5A5] text-xs">{errors.email}</p>}

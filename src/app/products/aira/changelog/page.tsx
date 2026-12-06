@@ -14,8 +14,7 @@ import {
 
 export const metadata: Metadata = {
   title: "Aira Changelog, Every Release",
-  description:
-    "Full release history of Aira, AEGIBIT's voice-controlled desktop assistant. Every version, every fix, every new feature. Verify your download with the SHA256 checksum on every release.",
+  description: "Read Aira release notes, including shipped features, fixes and version changes for AEGIBIT’s Windows desktop assistant.",
   alternates: { canonical: "/products/aira/changelog" },
   openGraph: {
     title: "Aira Changelog, Every Release",

@@ -6,8 +6,7 @@ import { DownloadStats } from "@/components/shared/DownloadStats";
 
 export const metadata: Metadata = {
   title: "Aira, Voice control for your desktop",
-  description:
-    "Aira is AEGIBIT's voice-controlled desktop assistant. Free download for Windows. Wake by voice, she opens apps, drafts messages, schedules reminders, and acts on your tools. Hindi, Bengali, English, and four more Indian languages. Voice biometric secured. Local-first. Built in India.",
+  description: "Explore Aira, AEGIBIT’s voice-controlled Windows assistant. Review supported actions, download details and current release information.",
   keywords: [
     "Aira",
     "AEGIBIT Aira",

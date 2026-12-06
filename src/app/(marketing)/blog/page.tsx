@@ -8,7 +8,7 @@ import { ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Security insights and enterprise AI research from AEGIBIT.",
+  description: "Read AEGIBIT articles on business software, security and AI workflows, with practical explanations for teams evaluating technology projects.",
   alternates: { canonical: `${SITE_URL}/blog` },
   openGraph: {
     title: "AEGIBIT Blog",

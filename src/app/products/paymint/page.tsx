@@ -11,8 +11,7 @@ import { PayMintCTA } from "@/components/sections/paymint/PayMintCTA";
 
 export const metadata: Metadata = {
   title: "PayMint, Multi-Branch Expense & Payments Platform",
-  description:
-    "PayMint supports multi-branch expense requests, role-based approvals, voucher references, payment records and accounting exports. Discuss your workflow with AEGIBIT.",
+  description: "Manage branch expense requests, approvals, voucher records and accounting exports with PayMint. Explore the Nibir Motors project and request a demo.",
   keywords: [
     "PayMint",
     "expense management",

@@ -36,9 +36,8 @@ import { ArrowRight } from "lucide-react";
  */
 
 export const metadata: Metadata = {
-  title: "Careers at AEGIBIT, How to be in the room when we hire",
-  description:
-    "AEGIBIT is early enough that we're not actively hiring yet. Here's the thesis, how to introduce yourself, and the contribution path through MCP Shield (open-source, MIT licensed).",
+  title: "Careers and Opportunities at AEGIBIT",
+  description: "Learn about AEGIBIT’s work and approach to software delivery. Review current hiring information and how to introduce your skills to the team.",
   alternates: { canonical: "/careers" },
   openGraph: {
     title: "Careers at AEGIBIT",

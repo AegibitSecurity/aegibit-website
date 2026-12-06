@@ -32,8 +32,7 @@ const PAGE_PATH = "/website-development-company-kolkata";
 
 export const metadata: Metadata = buildMetadata({
   title: "Website & Software Development Company in Kolkata",
-  description:
-    "AEGIBIT Global Consulting is a cybersecurity-first website, app, and software development company in Kolkata. Secure, high-performance websites, web apps, mobile apps, and custom software for businesses across Kolkata and West Bengal.",
+  description: "Discuss website and software development in Kolkata with AEGIBIT. Explore project work, delivery scope, integrations and your next step.",
   path: PAGE_PATH,
   keywords: [
     "website development company in kolkata",

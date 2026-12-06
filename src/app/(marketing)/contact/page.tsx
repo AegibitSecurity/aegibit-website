@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MultiStepForm } from "@/components/conversion/MultiStepForm";
@@ -13,6 +14,15 @@ export default function ContactPage() {
           <p className="text-[#A1A1AA] text-sm mb-10">Share the workflow, the people involved and what you want to change. We will review your enquiry to discuss product fit or a custom project.</p>
           <MultiStepForm source="contact" /><p className="text-zinc-300 text-sm mt-8">Prefer email? <a href="mailto:contact@aegibit.com" className="text-orange-400 underline underline-offset-4">contact@aegibit.com</a></p>
         </div>
+        <section className="max-w-2xl mx-auto mt-16 space-y-6 text-zinc-300 leading-relaxed" aria-labelledby="enquiry-next">
+          <h2 id="enquiry-next" className="text-2xl text-white">What happens after your enquiry?</h2>
+          <p>AEGIBIT Global Consulting is based in Kolkata, India. We review your workflow, users, existing systems and target timeline, then discuss product fit or the scope of a custom project. International project enquiries are welcome.</p>
+          <h2 className="text-xl text-white">What should you include?</h2>
+          <p>Describe the process you want to improve, the roles and branches involved, and any integrations. Please leave out passwords, financial records and customer personal data.</p>
+          <h2 className="text-xl text-white">How do we agree the work?</h2>
+          <p>Scope, milestones, acceptance criteria, ownership, hosting and support are agreed before implementation. Submitting an enquiry does not commit you to a purchase.</p>
+          <div className="flex flex-wrap gap-6 text-orange-400"><Link className="underline" href="/services/custom-business-software">Custom software</Link><Link className="underline" href="/services/dealership-workflow-software">Dealership workflows</Link><Link className="underline" href="/security">Trust and security</Link></div>
+        </section>
       </main>
       <Footer />
     </>

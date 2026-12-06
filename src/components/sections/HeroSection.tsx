@@ -102,7 +102,7 @@ export function HeroSection() {
           Line 2: gradient 90deg white→orange→white
       ═══════════════════════════════════════ */}
       <h1
-        className="fade-up delay-2 mb-6"
+        className="mb-6"
         style={{
           fontFamily: "system-ui, -apple-system, 'Inter', sans-serif",
           fontWeight: 500,
@@ -146,7 +146,7 @@ export function HeroSection() {
 
       {/* Subtext, three short statements that earn the "outlast" claim. */}
       <p
-        className="fade-up delay-3 mb-10"
+        className="mb-10"
         style={{
           color: "#A1A1AA",
           fontSize: "1.05rem",
