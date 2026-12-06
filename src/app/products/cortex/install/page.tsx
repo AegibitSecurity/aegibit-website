@@ -30,7 +30,7 @@ const ANDROID_APK_URL = "/download/cortex-android";
 const APK_VERSION = "1.1.0";
 const APK_SIZE = "110 MB";
 const APK_UPDATED = "7 December 2026";
-const APK_SHA256 = "6bb45e123339f1189d17bfb63d8f1ff0f29edccccd013ffdfeed8d624b47ec05";
+const APK_SHA256 = "6a739542b5122ae8d5ea006b9cf27b6981cf5bc220cf9550e0e9ef07b6b7c46c";
 // The VirusTotal report belongs to ONE exact file. Set this to true only after the
 // file with APK_SHA256 above has been scanned there, and make the "Reading the
 // report" sentence match that report. Never show a scan result for another build.
@@ -256,7 +256,7 @@ export default function CortexInstallPage() {
                 </p>
               ) : (
                 <p className="mt-4 text-[12px] leading-relaxed" style={{ color: "#52525B" }}>
-                  This build is the same app as the last release, now carrying the RightForce name
+                  This build is the same app as the earlier releases, now carrying the RightForce name
                   and icon. Its independent multi-engine antivirus scan is being published and will
                   be linked here; until then, verify your download with the fingerprint above.
                 </p>
