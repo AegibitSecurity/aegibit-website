@@ -29,8 +29,12 @@ const PAGE_PATH = "/products/cortex/install";
 const ANDROID_APK_URL = "/download/cortex-android";
 const APK_VERSION = "1.1.0";
 const APK_SIZE = "110 MB";
-const APK_UPDATED = "29 August 2026";
-const APK_SHA256 = "09279a18ba0aa3cf4acd5267eac78458d8c8352ba8d0991941194ae6c4595802";
+const APK_UPDATED = "7 December 2026";
+const APK_SHA256 = "6bb45e123339f1189d17bfb63d8f1ff0f29edccccd013ffdfeed8d624b47ec05";
+// The VirusTotal report belongs to ONE exact file. Set this to true only after the
+// file with APK_SHA256 above has been scanned there, and make the "Reading the
+// report" sentence match that report. Never show a scan result for another build.
+const APK_SCAN_PUBLISHED: boolean = false;
 const VIRUSTOTAL_URL = `https://www.virustotal.com/gui/file/${APK_SHA256}`;
 
 export const metadata: Metadata = buildMetadata({
@@ -146,7 +150,9 @@ export default function CortexInstallPage() {
           <div className="max-w-4xl mx-auto grid sm:grid-cols-3 gap-4">
             {[
               { icon: Fingerprint, t: "Fingerprinted release", b: "Every build's SHA-256 is published here. A file that doesn't match isn't ours." },
-              { icon: ScanSearch, t: "Independently scanned", b: "Check this exact file against 70+ antivirus engines on VirusTotal, not our word." },
+              APK_SCAN_PUBLISHED
+                ? { icon: ScanSearch, t: "Independently scanned", b: "Check this exact file against 70+ antivirus engines on VirusTotal, not our word." }
+                : { icon: ScanSearch, t: "Independently verifiable", b: "Check the file you downloaded against the fingerprint below. The antivirus scan for this build is being published." },
               { icon: EyeOff, t: "Minimal permissions", b: "No contacts, no SMS, no files, no off-shift tracking. Attendance needs only what it needs." },
             ].map((c) => (
               <div key={c.t} className="rounded-2xl p-6" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)" }}>
@@ -229,23 +235,33 @@ export default function CortexInstallPage() {
                   <Lock size={13} className="inline mr-1.5 -mt-0.5" style={{ color: OK }} />
                   Windows: <code style={{ color: "#D4D4D8" }}>certutil -hashfile cortex.apk SHA256</code>
                 </p>
-                <a
-                  href={VIRUSTOTAL_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-[13px] self-start"
-                  style={{ border: "1px solid rgba(16,185,129,0.4)", color: OK }}
-                >
-                  <ScanSearch size={14} /> Open the VirusTotal scan
-                </a>
+                {APK_SCAN_PUBLISHED && (
+                  <a
+                    href={VIRUSTOTAL_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-[13px] self-start"
+                    style={{ border: "1px solid rgba(16,185,129,0.4)", color: OK }}
+                  >
+                    <ScanSearch size={14} /> Open the VirusTotal scan
+                  </a>
+                )}
               </div>
-              <p className="mt-4 text-[12px] leading-relaxed" style={{ color: "#52525B" }}>
-                Reading the report: 64 of 65 engines, including Google, Microsoft, Kaspersky and
-                ESET, rate this file clean. One vendor&rsquo;s generic &ldquo;potentially
-                unwanted&rdquo; heuristic flags many direct-download business apps; it is a
-                classification style, not a malware finding, and we have requested its review.
-                We publish the full report rather than hiding it - judge for yourself.
-              </p>
+              {APK_SCAN_PUBLISHED ? (
+                <p className="mt-4 text-[12px] leading-relaxed" style={{ color: "#52525B" }}>
+                  Reading the report: 64 of 65 engines, including Google, Microsoft, Kaspersky and
+                  ESET, rate this file clean. One vendor&rsquo;s generic &ldquo;potentially
+                  unwanted&rdquo; heuristic flags many direct-download business apps; it is a
+                  classification style, not a malware finding, and we have requested its review.
+                  We publish the full report rather than hiding it - judge for yourself.
+                </p>
+              ) : (
+                <p className="mt-4 text-[12px] leading-relaxed" style={{ color: "#52525B" }}>
+                  This build is the same app as the last release, now carrying the RightForce name
+                  and icon. Its independent multi-engine antivirus scan is being published and will
+                  be linked here; until then, verify your download with the fingerprint above.
+                </p>
+              )}
             </div>
           </div>
         </section>
