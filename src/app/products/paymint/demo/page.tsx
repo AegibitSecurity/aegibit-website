@@ -4,9 +4,8 @@ import { Footer } from "@/components/layout/Footer";
 import { PayMintDemoForm } from "@/components/sections/paymint/PayMintDemoForm";
 
 export const metadata: Metadata = {
-  title: "Book a PayMint Demo, Multi-Branch Expense Automation",
-  description:
-    "See PayMint in action. 20-minute live demo for dealership owners, CFOs, and operations leaders. Learn how to automate multi-branch expense tracking, voucher generation, and Tally exports.",
+  title: "Request a PayMint Expense Workflow Demo",
+  description: "Request a PayMint demo for branch expenses, approvals, vouchers and accounting exports. Share your dealership or business workflow with AEGIBIT.",
   alternates: { canonical: "/products/paymint/demo" },
   openGraph: {
     title: "Book a PayMint Demo, AEGIBIT",

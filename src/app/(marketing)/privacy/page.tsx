@@ -26,8 +26,7 @@ const LAST_UPDATED = "2026-11-24";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description:
-    "How AEGIBIT collects, stores, and uses your data. Plain-English summary, every data category and third-party processor listed. India-based, DPDP-aware, EU/GDPR-aware.",
+  description: "Read how AEGIBIT handles website enquiries, analytics, service providers and data requests, including privacy information for RightForce users.",
   alternates: { canonical: "/privacy" },
   robots: { index: true, follow: true },
 };

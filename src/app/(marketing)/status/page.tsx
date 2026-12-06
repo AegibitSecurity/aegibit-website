@@ -41,8 +41,7 @@ import { CheckCircle2, ExternalLink } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "AEGIBIT Service Status, Live operational state",
-  description:
-    "Current operational state of every AEGIBIT surface, marketing site, API endpoints, PayMint application, and MCP Shield public repositories. Honest scope, externally verifiable signals, no synthetic uptime histograms.",
+  description: "Review operational status information for AEGIBIT website and product surfaces. Check the scope and available status details before relying on them.",
   alternates: { canonical: "/status" },
   openGraph: {
     title: "AEGIBIT Service Status",

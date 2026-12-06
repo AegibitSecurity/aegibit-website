@@ -40,9 +40,8 @@ const ACCENT = "#F58220"; // GoKarT orange, the app's theme primary
 const MERCHANT_ACCENT = "#10B981"; // a separate colour so the store half never reads as the shopper half
 
 export const metadata: Metadata = buildMetadata({
-  title: "GoKarT - Quick commerce from your neighbourhood stores",
-  description:
-    "GoKarT delivers groceries and daily needs fast from the stores in your own neighbourhood, with honest arrival times and an app in Bengali and English. Store owners run orders, stock, customers, delivery and payments from the GoKarT app and web console. Powered by AEGIBIT.",
+  title: "GoKarT: Ordering for Neighbourhood Stores",
+  description: "Explore GoKarT for neighbourhood store ordering, stock and delivery workflows. Review the product and discuss suitability with AEGIBIT.",
   path: PAGE_PATH,
   keywords: [
     "GoKarT",

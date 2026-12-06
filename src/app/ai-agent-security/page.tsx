@@ -21,9 +21,8 @@ import Link from "next/link";
 const PAGE_PATH = "/ai-agent-security";
 
 export const metadata: Metadata = buildMetadata({
-  title: "AI Agent Security: How to Protect AI Agents and MCP Servers",
-  description:
-    "A practical guide to AI agent security: tool poisoning, prompt injection, and Model Context Protocol (MCP) risks, and how to defend against them. By AEGIBIT, builders of MCP Shield.",
+  title: "AI Agent Security and MCP Server Risks",
+  description: "Understand AI agent risks, prompt injection and MCP tool security. Review practical controls and explore AEGIBIT’s security tooling.",
   path: PAGE_PATH,
   keywords: [
     "AI agent security",

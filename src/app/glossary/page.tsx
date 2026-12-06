@@ -12,9 +12,8 @@ import { GLOSSARY } from "@/content/glossary";
  */
 
 export const metadata: Metadata = buildMetadata({
-  title: "Glossary: Security, AI, and Business Software Explained",
-  description:
-    "Plain-language, in-depth explanations of the concepts behind secure business software: Zero Trust, RBAC, audit logs, prompt injection, MCP, RAG, DPDP, multi-tenancy, CPQ, and more. By AEGIBIT.",
+  title: "Software and AI Security Glossary",
+  description: "Explore plain-language explanations of business software and AI security concepts, including approvals, audit logs, access control and MCP.",
   path: "/glossary",
   keywords: [
     "security glossary",

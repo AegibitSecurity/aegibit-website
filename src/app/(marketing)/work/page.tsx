@@ -19,9 +19,8 @@ import { Search, ShieldCheck, Rocket, LifeBuoy, ArrowRight } from "lucide-react"
 const PAGE_PATH = "/work";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Our Work: Websites, Apps and Software We Have Shipped",
-  description:
-    "Real client work from AEGIBIT, a cybersecurity-first software, web, and app development company. See what we have built and shipped, from operational software to premium websites.",
+  title: "Client Projects and Software Delivery",
+  description: "Explore AEGIBIT client projects, including Nibir Motors branch expense and dealership workflows. Review our approach and discuss your project.",
   path: PAGE_PATH,
   keywords: [
     "AEGIBIT work",

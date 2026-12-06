@@ -38,9 +38,8 @@ const APK_SCAN_PUBLISHED: boolean = false;
 const VIRUSTOTAL_URL = `https://www.virustotal.com/gui/file/${APK_SHA256}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Install RightForce on Android: Verified APK, Fingerprint & Guide",
-  description:
-    "RightForce is the Android app for AEGIBIT Cortex. Step-by-step install guide, the release's SHA-256 fingerprint for independent verification, a multi-engine antivirus scan link, and a plain statement of the permissions RightForce never requests.",
+  title: "Install RightForce on Android",
+  description: "Install RightForce for AEGIBIT Cortex on Android. Review the APK fingerprint, installation steps, permissions and troubleshooting guidance.",
   path: PAGE_PATH,
   keywords: [
     "RightForce Android app",
@@ -157,7 +156,7 @@ export default function CortexInstallPage() {
             ].map((c) => (
               <div key={c.t} className="rounded-2xl p-6" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)" }}>
                 <c.icon size={18} style={{ color: ACCENT }} className="mb-3" />
-                <h3 className="text-sm font-semibold mb-1.5" style={{ color: "#fff" }}>{c.t}</h3>
+                <h2 className="text-sm font-semibold mb-1.5" style={{ color: "#fff" }}>{c.t}</h2>
                 <p className="text-[13px] leading-relaxed" style={{ color: "#A1A1AA" }}>{c.b}</p>
               </div>
             ))}

@@ -27,8 +27,7 @@ const APK_URL = "https://vestiq.aegibit.com/Vestiq.apk";
 
 export const metadata: Metadata = buildMetadata({
   title: "Vestiq: Boutique Billing and Shop Management App",
-  description:
-    "Vestiq is AEGIBIT's Boutique OS. Mobile-first billing and shop management for Indian boutiques and tailoring businesses. Branded PDF bills, WhatsApp sharing, payment tracking, exchanges, reports, and leakage protection. Powered by AEGIBIT.",
+  description: "Explore Vestiq for boutique billing, branded PDF bills, payment tracking and shop workflows. Review current features and discuss access with AEGIBIT.",
   path: PAGE_PATH,
   keywords: [
     "boutique billing app",

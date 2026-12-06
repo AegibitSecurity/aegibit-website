@@ -26,8 +26,7 @@ const APK_URL = "https://github.com/AegibitSecurity/aegibit-website/releases/dow
 
 export const metadata: Metadata = buildMetadata({
   title: "LeadSync: The Dealership Operating System",
-  description:
-    "LeadSync is AEGIBIT's mobile operating system for automobile dealerships. One canvas from lead to delivery: premium interface, field-proven reliability, silent updates. Android and web. Powered by AEGIBIT.",
+  description: "Explore LeadSync for automobile dealership lead tracking and sales-to-delivery workflows. Discuss your team, branch roles and approval requirements.",
   path: PAGE_PATH,
   keywords: [
     "dealership management app",

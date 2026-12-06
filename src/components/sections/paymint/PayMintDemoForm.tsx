@@ -131,7 +131,7 @@ export function PayMintDemoForm() {
       <div className="relative max-w-6xl mx-auto grid lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-20 items-start">
         {/* Left: pitch + trust */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
@@ -174,7 +174,7 @@ export function PayMintDemoForm() {
             style={{ color: '#A1A1AA' }}
           >
             Book a 20-minute call with a PayMint specialist. We&apos;ll walk through
-            multi-branch expense tracking, branch-coded vouchers, audit-grade logging,
+            multi-branch expense tracking, branch-coded vouchers, approval and payment records,
             and Tally-ready exports, tailored to your dealership or SME.
           </p>
 
@@ -183,8 +183,8 @@ export function PayMintDemoForm() {
             {[
               { Icon: Clock,        text: 'No prep needed, we drive the demo' },
               { Icon: ShieldCheck,  text: 'Discuss the security controls for your deployment' },
-              { Icon: Building2,    text: 'Live with Nibir Motors, 7 branches, real-time sync' },
-              { Icon: Zap,          text: 'Get a live PayMint sandbox link the same day' },
+              { Icon: Building2,    text: 'Explore the Nibir Motors branch expense workflow' },
+              { Icon: Zap,          text: 'Discuss a sandbox and access arrangements during the demo' },
             ].map(({ Icon, text }) => (
               <div key={text} className="flex items-center gap-3">
                 <div
@@ -215,9 +215,8 @@ export function PayMintDemoForm() {
               className="text-sm leading-relaxed mb-3 italic"
               style={{ color: '#CBD5E1' }}
             >
-              &ldquo;Every fuel bill, workshop invoice, and petty-cash voucher across
-              7 branches now flows through one audited pipeline. We see everything,
-              real-time.&rdquo;
+              Our PayMint work for Nibir Motors connects branch expense requests,
+              approvals and payment records. <a href="/case-studies/nibir-motors" className="underline">Read the project summary</a>.
             </p>
             <div className="flex items-center gap-2">
               <div
@@ -233,7 +232,7 @@ export function PayMintDemoForm() {
                 <div className="text-xs font-semibold" style={{ color: '#fff' }}>
                   Nibir Motors Pvt. Ltd.
                 </div>
-                <div className="text-[11px]" style={{ color: '#52525B' }}>
+                <div className="text-[11px]" style={{ color: '#A1A1AA' }}>
                   Multi-branch automotive group · West Bengal
                 </div>
               </div>
@@ -243,7 +242,7 @@ export function PayMintDemoForm() {
 
         {/* Right: form OR success state */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.15 }}
         >
@@ -289,7 +288,7 @@ export function PayMintDemoForm() {
                       Book your demo
                     </h2>
                     <p className="text-sm" style={{ color: '#A1A1AA' }}>
-                      We&apos;ll reach out within 24 business hours.
+                      The AEGIBIT team will review your requirements and arrange the next step.
                     </p>
                   </div>
 
@@ -393,10 +392,11 @@ export function PayMintDemoForm() {
 
                   <p
                     className="text-[11px] mt-4 leading-relaxed text-center"
-                    style={{ color: '#52525B' }}
+                    style={{ color: '#A1A1AA' }}
                   >
-                    By submitting, you agree to be contacted by AEGIBIT. We never
-                    share your data. End-to-end encrypted in transit and at rest.
+                    By submitting, you ask AEGIBIT to contact you about this demo.
+                    We use service providers to process enquiries and send email.
+                    See our <a href="/privacy" className="underline text-zinc-300">privacy policy</a>.
                   </p>
                 </motion.form>
               ) : (
@@ -430,11 +430,11 @@ export function PayMintDemoForm() {
                     className="text-base leading-relaxed max-w-sm mx-auto mb-8"
                     style={{ color: '#A1A1AA' }}
                   >
-                    A PayMint specialist will reach out within 24 business hours to
-                    schedule your demo. Check your inbox, confirmation already sent.
+                    Your request has been saved for the AEGIBIT team to review.
+                    If you need to add details, email contact@aegibit.com.
                   </p>
                   <a
-                    href="https://nibir-vault.web.app"
+                    href="/products/paymint"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-medium transition-all duration-300 hover:-translate-y-0.5"
@@ -445,7 +445,7 @@ export function PayMintDemoForm() {
                     }}
                   >
                     <Zap size={16} />
-                    Try the live web app while you wait
+                    Explore PayMint features
                   </a>
                 </motion.div>
               )}
@@ -476,7 +476,7 @@ function Field({
         className="flex items-center gap-1.5 text-[12px] font-medium mb-1.5"
         style={{ color: '#A1A1AA', letterSpacing: '0.01em' }}
       >
-        {Icon && <Icon size={13} style={{ color: '#52525B' }} />}
+        {Icon && <Icon size={13} style={{ color: '#A1A1AA' }} />}
         {label}
         {required && <span style={{ color: '#F97316' }}>*</span>}
       </span>

@@ -94,12 +94,11 @@ function isMarketingPath(pathname: string | null): boolean {
 export function MarketingChrome() {
   const pathname = usePathname();
   if (!isMarketingPath(pathname)) return null;
+  const enquiryPage = pathname === "/contact" || pathname === "/products/paymint/demo";
   return (
     <>
       <ScrollProgress />
-      <StickyMobileCTA />
-      <ExitIntentPopup />
-      <ChatWidget />
+      {!enquiryPage && <><StickyMobileCTA /><ExitIntentPopup /><ChatWidget /></>}
     </>
   );
 }
