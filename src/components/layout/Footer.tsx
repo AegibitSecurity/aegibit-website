@@ -50,13 +50,13 @@ export function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-14">
           <div className="col-span-2 md:col-span-1">
             <Logo size="sm" />
-            <p className="text-[#71717A] text-xs mt-4 leading-relaxed max-w-[200px]">
+            <p className="text-[#A1A1AA] text-xs mt-4 leading-relaxed max-w-[200px]">
               Business applications and websites built around your team&apos;s workflows.
             </p>
           </div>
           {Object.entries(COLS).map(([cat, links]) => (
             <div key={cat}>
-              <p className="mono-label text-[#3F3F46] mb-4">{cat}</p>
+              <p className="mono-label text-[#A1A1AA] mb-4">{cat}</p>
               <ul className="space-y-3">
                 {links.map(l => (
                   <li key={l.href}>
@@ -65,7 +65,7 @@ export function Footer() {
                       ctaId={`footer_${cat.toLowerCase()}_${l.label.toLowerCase().replace(/\W+/g, "_")}`}
                       ctaLabel={l.label}
                       ctaSection="footer"
-                      className="text-xs text-[#71717A] hover:text-white transition-colors">
+                      className="text-xs text-[#A1A1AA] hover:text-white transition-colors">
                       {l.label}
                     </TrackedLink>
                   </li>
@@ -76,11 +76,11 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-6 border-t border-[rgba(255,255,255,0.05)]">
-          <p className="text-[#3F3F46] text-xs">
+          <p className="text-[#A1A1AA] text-xs">
             © {new Date().getFullYear()} AEGIBIT Global Consulting. All rights reserved.
           </p>
-          <p className="text-[#3F3F46] text-xs">MSME Registered · UDYAM-WB-10-0209203</p>
-          <p className="text-[#3F3F46] text-xs">🇮🇳 Built in India</p>
+          <p className="text-[#A1A1AA] text-xs">MSME Registered · UDYAM-WB-10-0209203</p>
+          <p className="text-[#A1A1AA] text-xs">🇮🇳 Built in India</p>
           <PrivacyChoices />
         </div>
       </div>

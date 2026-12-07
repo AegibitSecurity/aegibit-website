@@ -123,7 +123,7 @@ export default function AiAgentSecurityPillar() {
               AI agents now read your email, browse the web, and act through tools. Anything they read is
               potential input, and a language model does not naturally tell data apart from instructions.
               This is the practical guide to what can go wrong and how to defend it, written by the team
-              that built <Link href="/products/mcp-shield" className="text-[#F97316] hover:underline">MCP Shield</Link>.
+              that built <Link href="/products/mcp-shield" className="text-[#F97316] underline underline-offset-4">MCP Shield</Link>.
             </p>
           </div>
         </section>
@@ -164,7 +164,7 @@ export default function AiAgentSecurityPillar() {
                 <p className="text-[#A1A1AA] leading-relaxed">
                   Malicious instructions hidden inside content the model reads, a web page, a shared file, a
                   calendar invite, that address the model directly and hijack its behavior.
-                  {" "}<Link href="/glossary/prompt-injection" className="text-[#F97316] hover:underline">Read the full definition of prompt injection.</Link>
+                  {" "}<Link href="/glossary/prompt-injection" className="text-[#F97316] underline underline-offset-4">Read the full definition of prompt injection.</Link>
                 </p>
               </div>
               <div>
@@ -173,13 +173,13 @@ export default function AiAgentSecurityPillar() {
                   Malicious instructions planted in the descriptions and metadata of the tools an agent loads.
                   Because the model reads those descriptions to decide how to act, a poisoned tool corrupts the
                   agent&apos;s action layer at its source, and activates in any model that connects to it.
-                  {" "}<Link href="/glossary/tool-poisoning" className="text-[#F97316] hover:underline">Read the full definition of tool poisoning.</Link>
+                  {" "}<Link href="/glossary/tool-poisoning" className="text-[#F97316] underline underline-offset-4">Read the full definition of tool poisoning.</Link>
                 </p>
               </div>
               <div>
                 <h3 className="text-white font-medium mb-1">3. Unsafe MCP configurations and secret exposure</h3>
                 <p className="text-[#A1A1AA] leading-relaxed">
-                  The <Link href="/glossary/model-context-protocol" className="text-[#F97316] hover:underline">Model Context Protocol (MCP)</Link>{" "}
+                  The <Link href="/glossary/model-context-protocol" className="text-[#F97316] underline underline-offset-4">Model Context Protocol (MCP)</Link>{" "}
                   standardizes how agents connect to tools, which concentrates risk: over-broad credentials,
                   secrets in launch configs, and unvetted third-party servers all become one connection layer
                   worth attacking.
@@ -210,9 +210,9 @@ export default function AiAgentSecurityPillar() {
             </ul>
             <p className="text-[#A1A1AA] leading-relaxed mt-4">
               Several of these connect back to timeless practice:{" "}
-              <Link href="/glossary/zero-trust" className="text-[#F97316] hover:underline">Zero Trust</Link>,{" "}
-              <Link href="/glossary/rbac" className="text-[#F97316] hover:underline">role-based access control</Link>, and{" "}
-              <Link href="/glossary/audit-log" className="text-[#F97316] hover:underline">immutable audit logs</Link>{" "}
+              <Link href="/glossary/zero-trust" className="text-[#F97316] underline underline-offset-4">Zero Trust</Link>,{" "}
+              <Link href="/glossary/rbac" className="text-[#F97316] underline underline-offset-4">role-based access control</Link>, and{" "}
+              <Link href="/glossary/audit-log" className="text-[#F97316] underline underline-offset-4">immutable audit logs</Link>{" "}
               are as relevant to an AI agent as to any other privileged system.
             </p>
           </section>
@@ -231,7 +231,7 @@ export default function AiAgentSecurityPillar() {
                 patterns, hidden-Unicode steganography, secret exposure, and unsafe launch patterns, before a
                 poisoned server ever reaches your model.
               </p>
-              <Link href="/products/mcp-shield" className="text-sm font-semibold text-[#F97316] hover:underline">
+              <Link href="/products/mcp-shield" className="text-sm font-semibold text-[#F97316] underline underline-offset-4">
                 Explore MCP Shield →
               </Link>
             </div>
