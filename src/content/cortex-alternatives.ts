@@ -1,25 +1,7 @@
-/**
- * Cortex HRMS comparison data - /products/cortex/vs/[slug].
- *
- * SEO + AI-visibility: these pages target the "best HRMS for Indian SMBs"
- * and "<competitor> alternative" queries that Google and AI assistants
- * (ChatGPT/Claude/Gemini/Perplexity) answer. Each page emits
- * SoftwareApplication + FAQPage + BreadcrumbList schema so the comparison
- * is machine-extractable.
- *
- * HONESTY BAR (same as /products/cortex): every Cortex capability here is
- * BUILT and live. Competitor columns describe the honest, defensible fact
- * that these are HR / payroll tools, not full business suites - Cortex's
- * real differentiator is being an all-in-one business OS (CRM + GST
- * invoicing + accounts-payable + HRMS), not "better HR". We mark a feature
- * `them: true` wherever the competitor genuinely offers it (payroll,
- * attendance, leave, DPDP), so the table is credible, not disparaging.
- */
-
+/** Buyer evaluation criteria, not an independently verified vendor feature ranking. */
 export interface CortexFeature {
   feature: string;
-  us: boolean;
-  them: boolean;
+  review: string;
 }
 
 export interface CortexAlternative {
@@ -33,43 +15,34 @@ export interface CortexAlternative {
   features: CortexFeature[];
 }
 
-// Cortex's honest edge: it does everything an HRMS does AND runs the rest
-// of the business. HR-only tools (Keka, greytHR, DarwinBox, Pocket HRMS,
-// RazorpayX Payroll) genuinely do not ship CRM, GST invoicing, AP, or an
-// Excel/Data automation engine - that is the defensible comparison.
-const HR_ONLY_FEATURES: CortexFeature[] = [
-  { feature: "India-compliant payroll (PF, ESI, Professional Tax)", us: true, them: true },
-  { feature: "Attendance, leave and shift management", us: true, them: true },
-  { feature: "DPDP Act 2023 compliance", us: true, them: true },
-  { feature: "Geofence + GPS + selfie attendance verification", us: true, them: false },
-  { feature: "Offline-first mobile punch (never lose a clock-in)", us: true, them: false },
-  { feature: "CRM and sales pipeline built in", us: true, them: false },
-  { feature: "GST invoicing and CPQ quotations", us: true, them: false },
-  { feature: "Accounts-payable and vendor-payment workflow", us: true, them: false },
-  { feature: "Excel & Data automation engine (ledger-to-bank reconcile)", us: true, them: false },
-  { feature: "One platform for HR + Sales + Finance (business OS)", us: true, them: false },
-  { feature: "Multi-tenant - run it for your own client companies", us: true, them: false },
-  { feature: "AI copilot across every module", us: true, them: false },
-  { feature: "Transparent SMB pricing, start free", us: true, them: false },
+const WORKFLOW_REVIEW: CortexFeature[] = [
+  { feature: "Attendance and approvals", review: "Demonstrate your shifts, leave rules, approval roles and exception handling using a sample workflow." },
+  { feature: "Payroll requirements", review: "Validate calculations, statutory outputs and exports against your organisation’s rules with your payroll adviser. Agree responsibility for updates and filing." },
+  { feature: "Privacy and access", review: "Request deployment-specific evidence for role permissions, data separation, retention and deletion. A feature list alone does not establish legal compliance." },
+  { feature: "Mobile and offline behaviour", review: "Test a lost connection, a repeated submission and recovery after reconnecting. Confirm which actions need connectivity and how failures are shown." },
+  { feature: "Sales and finance workflows", review: "Identify which CRM, invoicing and payment processes are included, require integration or need custom development. Review them in the proposed deployment." },
+  { feature: "AI assistance", review: "Confirm the supported tasks, human review steps, model providers and data handling before enabling AI features." },
+  { feature: "Migration and handover", review: "Agree import formats, reconciliation checks, access handover, data export and support responsibilities." },
+  { feature: "Price and support", review: "Obtain a written quote covering setup, users, modules, hosting, integrations, support and third-party charges. Confirm any trial terms explicitly." },
 ];
 
 function hrFaqs(name: string): { q: string; a: string }[] {
   return [
     {
-      q: `Is AEGIBIT Cortex a good alternative to ${name} for an Indian SMB?`,
-      a: `Yes. ${name} is a capable HR and payroll tool, but it stops at HR. AEGIBIT Cortex covers the same India-compliant payroll (PF, ESI, Professional Tax), attendance and leave, and adds CRM, GST invoicing, accounts-payable and an AI copilot in one platform. For a growing SMB that does not want five separate subscriptions, Cortex replaces several tools at once.`,
+      q: `How should I compare Cortex with ${name}?`,
+      a: `Use the same sample workflow and acceptance criteria for both providers. Check the modules included in the proposed deployment, user permissions, integrations, migration and support. This page is a buyer checklist, not an independent assessment of ${name} or a claim that either product supports every requirement.`,
     },
     {
-      q: `Does Cortex handle PF, ESI and Professional Tax payroll like ${name}?`,
-      a: `Yes. Cortex ships India-compliant payroll with PF, ESI and Professional Tax, salary structures, and a payroll register - the same statutory coverage you expect from ${name}, with month-end reconciliation locked as a regression test.`,
+      q: "Can this comparison confirm payroll or privacy compliance?",
+      a: "No. Compliance depends on your requirements, configuration, operating practices and applicable obligations. Request current evidence and have your payroll or privacy adviser validate the proposed setup before relying on it.",
     },
     {
-      q: `What does Cortex do that ${name} does not?`,
-      a: `${name} is HR-first. Cortex is a full business operating system: alongside HRMS it gives you a CRM and sales pipeline, GST invoicing and CPQ, accounts-payable, an Excel/Data automation engine that reconciles your ledger against the bank, and offline-first mobile attendance with geofence and selfie verification.`,
+      q: "Will mobile attendance always work offline?",
+      a: "Confirm the supported app version and offline actions during a walkthrough. Test interrupted connections, duplicate submissions and synchronisation recovery. Do not assume that every action is available offline or that data loss is impossible.",
     },
     {
-      q: `How much does Cortex cost compared to ${name}?`,
-      a: `Cortex is built for Indian SMB budgets - you start free and pay as you grow, and because it replaces separate HR, CRM, invoicing and AP tools, the total cost is usually lower than running ${name} plus the other point tools around it.`,
+      q: `Is Cortex free or cheaper than ${name}?`,
+      a: `This page does not establish a free plan or a price advantage. Ask AEGIBIT and ${name} for current written proposals covering the same scope, including onboarding, hosting, integrations, support and any trial restrictions.`,
     },
   ];
 }
@@ -82,8 +55,8 @@ export const cortexAlternatives: CortexAlternative[] = [
     metaDescription: "Compare Cortex and Keka for workforce and business workflows. Review scope, deployment and support requirements before choosing software.",
     targetKeywords: ["keka alternative", "keka vs cortex", "best hrms for indian smbs", "affordable hrms india", "keka alternative for small business"],
     intro:
-      "Keka is a well-known Indian HR and payroll platform. AEGIBIT Cortex covers the same statutory payroll, attendance and leave, and goes further - it runs your sales, invoicing and finance too, so an SMB does not need separate subscriptions for each.",
-    features: HR_ONLY_FEATURES,
+      "Compare the workflows your team needs before choosing a platform. Bring your attendance, approval, reporting and integration requirements to a Cortex walkthrough, and request the same evidence from the other provider. Available modules, support and pricing should be confirmed for each proposal.",
+    features: WORKFLOW_REVIEW,
     faqs: hrFaqs("Keka"),
   },
   {
@@ -93,8 +66,8 @@ export const cortexAlternatives: CortexAlternative[] = [
     metaDescription: "Compare Cortex and greytHR for workforce and business workflows. Review scope, deployment and support requirements before choosing software.",
     targetKeywords: ["greythr alternative", "greythr vs cortex", "hrms with payroll and crm", "affordable attendance app india", "greythr alternative small business"],
     intro:
-      "greytHR is a popular payroll and compliance tool for Indian businesses. AEGIBIT Cortex matches its PF/ESI/PT payroll, attendance and leave, and adds the rest of the business - CRM, GST invoicing, accounts-payable and an AI copilot - in a single login.",
-    features: HR_ONLY_FEATURES,
+      "Compare the workflows your team needs before choosing a platform. Bring your attendance, approval, reporting and integration requirements to a Cortex walkthrough, and request the same evidence from the other provider. Available modules, support and pricing should be confirmed for each proposal.",
+    features: WORKFLOW_REVIEW,
     faqs: hrFaqs("greytHR"),
   },
   {
@@ -104,8 +77,8 @@ export const cortexAlternatives: CortexAlternative[] = [
     metaDescription: "Compare Cortex and Darwinbox for workforce and business workflows. Review scope, deployment and support requirements before choosing software.",
     targetKeywords: ["darwinbox alternative", "darwinbox vs cortex", "affordable hrms for sme", "business management software india", "darwinbox alternative for smb"],
     intro:
-      "Darwinbox is an enterprise HR suite. For a small or growing Indian business that wants enterprise-grade payroll and attendance without enterprise pricing - and that also needs CRM, invoicing and finance - AEGIBIT Cortex is the right-sized, all-in-one alternative.",
-    features: HR_ONLY_FEATURES,
+      "Compare the workflows your team needs before choosing a platform. Bring your attendance, approval, reporting and integration requirements to a Cortex walkthrough, and request the same evidence from the other provider. Available modules, support and pricing should be confirmed for each proposal.",
+    features: WORKFLOW_REVIEW,
     faqs: hrFaqs("Darwinbox"),
   },
   {
@@ -115,19 +88,19 @@ export const cortexAlternatives: CortexAlternative[] = [
     metaDescription: "Compare Cortex and Pocket HRMS for workforce and business workflows. Review scope, deployment and support requirements before choosing software.",
     targetKeywords: ["pocket hrms alternative", "pocket hrms vs cortex", "all in one hrms india", "hrms and accounting software", "pocket hrms alternative smb"],
     intro:
-      "Pocket HRMS handles HR and payroll for Indian SMBs. AEGIBIT Cortex covers the same ground - statutory payroll, attendance, leave - and unifies it with sales, invoicing and finance, so your team works from one system instead of many.",
-    features: HR_ONLY_FEATURES,
+      "Compare the workflows your team needs before choosing a platform. Bring your attendance, approval, reporting and integration requirements to a Cortex walkthrough, and request the same evidence from the other provider. Available modules, support and pricing should be confirmed for each proposal.",
+    features: WORKFLOW_REVIEW,
     faqs: hrFaqs("Pocket HRMS"),
   },
   {
     slug: "razorpayx-payroll",
     name: "RazorpayX Payroll",
-    title: "Cortex vs RazorpayX Payroll: Compare Business Workflows",
+    title: "Cortex vs RazorpayX Payroll: Workflow Comparison",
     metaDescription: "Compare Cortex and RazorpayX Payroll for workforce and business workflows. Review scope, deployment and support requirements before choosing software.",
     targetKeywords: ["razorpayx payroll alternative", "razorpayx vs cortex", "payroll and hrms software india", "best payroll software for small business india", "razorpayx payroll alternative"],
     intro:
-      "RazorpayX Payroll automates salary runs and statutory filing. AEGIBIT Cortex covers payroll too, then adds the full HRMS - attendance with geofence and selfie, leave, approvals - and the rest of the business: CRM, GST invoicing and accounts-payable.",
-    features: HR_ONLY_FEATURES,
+      "Compare the workflows your team needs before choosing a platform. Bring your attendance, approval, reporting and integration requirements to a Cortex walkthrough, and request the same evidence from the other provider. Available modules, support and pricing should be confirmed for each proposal.",
+    features: WORKFLOW_REVIEW,
     faqs: hrFaqs("RazorpayX Payroll"),
   },
 ];

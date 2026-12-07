@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!t) return { title: "Not Found" };
   const description = t.short.slice(0, 158);
   return {
-    title: `What is ${t.term}?`,
+    title: slug === "dpdp-act" ? "What is India’s DPDP Act?" : `What is ${t.term}?`,
     description,
     alternates: { canonical: `/glossary/${slug}` },
     openGraph: {
@@ -161,7 +161,7 @@ export default async function GlossaryTermPage({ params }: Props) {
         )}
 
         <div>
-          <p className="mono-label text-[#52525B] mb-3">Related concepts</p>
+          <p className="mono-label text-[#A1A1AA] mb-3">Related concepts</p>
           <div className="flex flex-wrap gap-2">
             {t.related.map((slugRef) => {
               const rel = getTerm(slugRef);

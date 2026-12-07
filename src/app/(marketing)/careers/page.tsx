@@ -132,7 +132,7 @@ export default function CareersPage() {
               className="mono-label uppercase mb-3"
               style={{
                 fontSize: "11px",
-                color: "#71717A",
+                color: "#A1A1AA",
                 letterSpacing: "0.22em",
               }}
             >
@@ -170,7 +170,7 @@ export default function CareersPage() {
                 ctaId="careers_about_link"
                 ctaLabel="About AEGIBIT"
                 ctaSection="careers_thesis"
-                className="underline-offset-4 hover:underline"
+                className="underline underline-offset-4"
                 style={{ color: "#fff" }}
               >
                 /about
@@ -193,7 +193,7 @@ export default function CareersPage() {
               className="mono-label uppercase mb-3"
               style={{
                 fontSize: "11px",
-                color: "#71717A",
+                color: "#A1A1AA",
                 letterSpacing: "0.22em",
               }}
             >
@@ -230,7 +230,7 @@ export default function CareersPage() {
                     ctaId="careers_mcp_shield_github"
                     ctaLabel="MCP Shield GitHub"
                     ctaSection="careers_introductions"
-                    className="underline-offset-4 hover:underline"
+                    className="underline underline-offset-4"
                     style={{ color: "#fff" }}
                   >
                     github.com/AegibitSecurity/mcp-shield
@@ -276,7 +276,7 @@ export default function CareersPage() {
                     ctaId="careers_case_study_nibir"
                     ctaLabel="Nibir Motors case study"
                     ctaSection="careers_introductions"
-                    className="underline-offset-4 hover:underline"
+                    className="underline underline-offset-4"
                     style={{ color: "#fff" }}
                   >
                     /case-studies/nibir-motors
@@ -303,7 +303,7 @@ export default function CareersPage() {
               className="mono-label uppercase mb-3"
               style={{
                 fontSize: "11px",
-                color: "#71717A",
+                color: "#A1A1AA",
                 letterSpacing: "0.22em",
               }}
             >
@@ -373,7 +373,7 @@ export default function CareersPage() {
               ctaId="careers_introduction_cta"
               ctaLabel="Introduce yourself"
               ctaSection="careers_final_cta"
-              className="inline-flex items-center gap-2 px-7 rounded-xl font-semibold text-white transition-all hover:opacity-90"
+              className="inline-flex items-center gap-2 px-7 rounded-xl font-semibold text-black transition-all hover:opacity-90"
               style={{
                 background: "#F97316",
                 padding: "0 1.75rem",

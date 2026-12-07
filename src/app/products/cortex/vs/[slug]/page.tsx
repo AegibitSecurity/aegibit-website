@@ -5,12 +5,12 @@ import { SITE_URL } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowRight, Check, X } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 interface Props { params: Promise<{ slug: string }> }
 
 const CORTEX_URL = "https://cortex.aegibit.com";
-const REGISTER_URL = "https://cortex.aegibit.com/register";
+const ENQUIRY_URL = "/contact?topic=cortex";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -63,13 +63,7 @@ export default async function CortexVsPage({ params }: Props) {
         url: CORTEX_URL,
         description: alt.metaDescription,
         brand: { "@type": "Organization", name: "AEGIBIT Global Consulting", url: SITE_URL },
-        offers: {
-          "@type": "Offer",
-          priceCurrency: "INR",
-          price: "0",
-          description: "Start free, pay as you grow",
-          availability: "https://schema.org/InStock",
-        },
+
       },
       {
         "@type": "FAQPage",
@@ -96,7 +90,7 @@ export default async function CortexVsPage({ params }: Props) {
     <>
       <Navbar />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <main className="pt-32 pb-16 px-6 lg:px-10 max-w-5xl mx-auto">
+      <main id="main-content" className="pt-32 pb-16 px-6 lg:px-10 max-w-5xl mx-auto">
 
         {/* Header */}
         <div className="mb-10">
@@ -105,25 +99,27 @@ export default async function CortexVsPage({ params }: Props) {
           <p className="text-[#A1A1AA] text-lg leading-relaxed max-w-2xl">{alt.intro}</p>
         </div>
 
-        {/* Comparison table */}
-        <div className="mb-16 rounded-sm border border-[rgba(255,255,255,0.06)] overflow-hidden">
-          <div className="grid grid-cols-3 bg-[#111111] border-b border-[rgba(255,255,255,0.06)]">
-            <div className="p-4 text-[#52525B] text-sm font-medium">Feature</div>
-            <div className="p-4 text-[#F97316] text-sm font-semibold border-l border-[rgba(255,255,255,0.06)]">AEGIBIT Cortex</div>
-            <div className="p-4 text-[#52525B] text-sm font-medium border-l border-[rgba(255,255,255,0.06)]">{alt.name}</div>
-          </div>
-          {alt.features.map((f, i) => (
-            <div key={i} className={`grid grid-cols-3 border-b border-[rgba(255,255,255,0.04)] hover:bg-[rgba(255,255,255,0.02)] transition-colors ${i % 2 === 0 ? "bg-[#0A0A0A]" : "bg-[rgba(255,255,255,0.01)]"}`}>
-              <div className="p-4 text-[#A1A1AA] text-sm">{f.feature}</div>
-              <div className="p-4 border-l border-[rgba(255,255,255,0.04)] flex items-center">
-                {f.us ? <Check className="w-4 h-4 text-[#F97316]" /> : <X className="w-4 h-4 text-[#2A2A2A]" />}
+        <section aria-labelledby="workflow-review" className="mb-16">
+          <h2 id="workflow-review" className="text-2xl font-semibold text-white mb-4">What to verify with both providers</h2>
+          <p className="text-[#A1A1AA] leading-relaxed mb-6">
+            Use this checklist when evaluating Cortex and {alt.name}. It does not score either
+            provider or imply that a feature is absent from their current plans. Ask each team
+            to demonstrate your requirements and document the agreed scope.
+          </p>
+          <dl className="divide-y divide-white/10 rounded-lg border border-white/10">
+            {alt.features.map((f) => (
+              <div key={f.feature} className="grid gap-2 p-5 sm:grid-cols-[1fr_2fr] sm:gap-6">
+                <dt className="font-medium text-white">{f.feature}</dt>
+                <dd className="text-sm text-[#A1A1AA] leading-relaxed">{f.review}</dd>
               </div>
-              <div className="p-4 border-l border-[rgba(255,255,255,0.04)] flex items-center">
-                {f.them ? <Check className="w-4 h-4 text-[#52525B]" /> : <X className="w-4 h-4 text-[#2A2A2A]" />}
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </dl>
+          <p className="mt-5 text-sm text-[#A1A1AA]">
+            Explore <Link href="/products/cortex" className="text-[#F97316] underline underline-offset-4">Cortex</Link>
+            {" "}and our <Link href="/case-studies/nibir-motors" className="text-[#F97316] underline underline-offset-4">Nibir Motors project work</Link>
+            {" "}before discussing your requirements.
+          </p>
+        </section>
 
         {/* FAQ */}
         <div className="mb-16">
@@ -140,10 +136,10 @@ export default async function CortexVsPage({ params }: Props) {
 
         {/* CTA */}
         <div className="p-8 rounded-sm border border-[rgba(249,115,22,0.2)] bg-[#111111] mb-14 text-center">
-          <h2 className="text-2xl font-bold text-white mb-3 tracking-tight">Run your whole business on Cortex</h2>
-          <p className="text-[#A1A1AA] mb-6 text-sm">HRMS, payroll, CRM, invoicing and finance in one platform. Start free.</p>
-          <Link href={REGISTER_URL} className="inline-flex items-center gap-2 bg-[#F97316] hover:bg-[#EA580C] text-white font-semibold px-7 py-3 rounded-md text-sm transition-colors">
-            Start free <ArrowRight className="w-4 h-4" />
+          <h2 className="text-2xl font-bold text-white mb-3 tracking-tight">Review Cortex against your workflow</h2>
+          <p className="text-[#A1A1AA] mb-6 text-sm">Discuss the modules, deployment, onboarding and support your team needs. Request a written scope and quote.</p>
+          <Link href={ENQUIRY_URL} className="inline-flex items-center gap-2 bg-[#F97316] hover:bg-[#EA580C] text-black font-semibold px-7 py-3 rounded-md text-sm transition-colors">
+            Discuss your requirements <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
@@ -152,7 +148,7 @@ export default async function CortexVsPage({ params }: Props) {
           <h2 className="text-lg font-semibold text-white mb-5">More Cortex comparisons</h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {related.map((a) => (
-              <Link key={a.slug} href={`/products/cortex/vs/${a.slug}`} className="p-3 rounded-sm border border-[rgba(255,255,255,0.06)] text-[#52525B] hover:text-[#A1A1AA] hover:border-[rgba(255,255,255,0.1)] text-xs transition-all">
+              <Link key={a.slug} href={`/products/cortex/vs/${a.slug}`} className="p-3 rounded-sm border border-[rgba(255,255,255,0.06)] text-[#A1A1AA] hover:text-[#A1A1AA] hover:border-[rgba(255,255,255,0.1)] text-xs transition-all">
                 vs {a.name}
               </Link>
             ))}
