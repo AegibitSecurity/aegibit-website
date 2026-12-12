@@ -8,17 +8,18 @@ import {
 } from "lucide-react";
 
 /**
- * /products/cortex/install - the guided, verifiable Android install page.
+ * /products/cortex/install - the Android install page.
  *
- * Purpose: Cortex is distributed as a direct APK (deliberately not on the
- * Play Store), so Android shows its standard sideload warnings. This page
- * turns that moment into a trust moment: it explains each warning with the
- * exact wording, publishes the release's SHA-256 fingerprint so anyone can
- * verify the file, and states plainly which permissions Cortex never asks
- * for. Honesty bar: every claim here is verifiable - the fingerprint is
- * computed from the actual `cortex-latest` release asset, and the
- * permission list matches the shipped Android manifest (foreground-service
- * location only, no background location, no contacts/SMS/call-log access).
+ * RightForce is LIVE on Google Play (approved 2026-12-12), so the Play
+ * listing is the primary install path. The direct APK channel stays as the
+ * verified fallback (enterprise fleets, phones without Play): for that route
+ * this page still explains each sideload warning with the exact wording,
+ * publishes the release's SHA-256 fingerprint, and states plainly which
+ * permissions RightForce never asks for. Honesty bar: every claim here is
+ * verifiable - the fingerprint is computed from the actual `cortex-latest`
+ * release asset, and the permission list matches the shipped manifest
+ * (foreground-service location only, no background location, no
+ * contacts/SMS/call-log access).
  *
  * MAINTENANCE: when a new APK is uploaded to the `cortex-latest` release,
  * update APK_SHA256 (+ version/size) below. Compute it with:
@@ -26,6 +27,7 @@ import {
  */
 
 const PAGE_PATH = "/products/cortex/install";
+const PLAY_URL = "https://play.google.com/store/apps/details?id=com.aegibit.cortex";
 const ANDROID_APK_URL = "/download/cortex-android";
 const APK_VERSION = "1.1.0";
 const APK_SIZE = "110 MB";
@@ -38,11 +40,13 @@ const APK_SCAN_PUBLISHED: boolean = false;
 const VIRUSTOTAL_URL = `https://www.virustotal.com/gui/file/${APK_SHA256}`;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Install RightForce on Android",
-  description: "Install RightForce for AEGIBIT Cortex on Android. Review the APK fingerprint, installation steps, permissions and troubleshooting guidance.",
+  title: "Get RightForce on Android: Google Play & Verified Direct APK",
+  description:
+    "RightForce is the Android app for AEGIBIT Cortex, now on Google Play. Install from the Play Store in one tap, or use the verified direct APK with a published SHA-256 fingerprint and a plain statement of the permissions RightForce never requests.",
   path: PAGE_PATH,
   keywords: [
     "RightForce Android app",
+    "RightForce Google Play",
     "RightForce APK download",
     "verified APK install",
     "RightForce attendance app",
@@ -118,28 +122,30 @@ export default function CortexInstallPage() {
               </span>
             </h1>
             <p className="text-base leading-relaxed max-w-xl mx-auto mb-9" style={{ color: "#A1A1AA" }}>
-              RightForce is the Android app for AEGIBIT Cortex. It ships directly from AEGIBIT, not an app store, so you always get the exact build we
-              signed. This page gives you the file, the proof it is genuine, and what to expect during install.
+              RightForce is the Android app for AEGIBIT Cortex, now on Google Play. Install it from the
+              store in one tap with automatic updates - or, for enterprise fleets that install directly,
+              use the verified APK below with the proof it is genuine.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
               <a
-                href={ANDROID_APK_URL}
-                download
+                href={PLAY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-sm transition-transform hover:-translate-y-0.5"
                 style={{ background: ACCENT, color: "#000" }}
               >
-                <Download size={16} /> Download RightForce for Android
+                <Smartphone size={16} /> Get it on Google Play
               </a>
               <a
-                href="/products/cortex"
+                href="#direct-apk"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm"
                 style={{ border: "1px solid rgba(255,255,255,0.15)", color: "#fff" }}
               >
-                About Cortex <ArrowRight size={15} />
+                Direct APK download <ArrowRight size={15} />
               </a>
             </div>
             <p className="mt-5 text-xs" style={{ color: "#52525B" }}>
-              Version {APK_VERSION} &middot; {APK_SIZE} &middot; updated {APK_UPDATED} &middot; Android 8.0+
+              Free on Google Play &middot; Android 8.0+ &middot; Direct APK v{APK_VERSION} ({APK_SIZE}, updated {APK_UPDATED})
             </p>
           </div>
         </section>
@@ -163,21 +169,30 @@ export default function CortexInstallPage() {
           </div>
         </section>
 
-        {/* Why the warnings */}
-        <section className="px-6 lg:px-12 py-16 md:py-20 border-t" style={{ borderColor: "rgba(255,255,255,0.06)" }}>
+        {/* Why the warnings (direct-APK route only) */}
+        <section id="direct-apk" className="px-6 lg:px-12 py-16 md:py-20 border-t" style={{ borderColor: "rgba(255,255,255,0.06)" }}>
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-12">
               <p className="text-[11px] uppercase font-medium mb-4" style={{ color: ACCENT, letterSpacing: "0.2em" }}>
-                What to expect
+                The direct APK route
               </p>
               <h2 className="font-light mb-5" style={{ fontSize: "clamp(1.5rem, 3vw, 2.1rem)", color: "#fff" }}>
-                Android warns for every app installed outside the Play Store.
+                Installing the APK directly? Android will warn you.
               </h2>
-              <p className="text-[15px] leading-relaxed max-w-xl mx-auto" style={{ color: "#A1A1AA" }}>
-                These prompts appear for all direct-download apps, including the direct APKs banks publish
-                themselves. They mean &ldquo;this didn&rsquo;t come through Google&rsquo;s store&rdquo;, not
+              <p className="text-[15px] leading-relaxed max-w-xl mx-auto mb-7" style={{ color: "#A1A1AA" }}>
+                If you install from Google Play you will never see these prompts. They appear only for
+                apps installed outside the store, including the direct APKs banks publish themselves,
+                and mean &ldquo;this didn&rsquo;t come through Google&rsquo;s store&rdquo;, not
                 &ldquo;this app is unsafe&rdquo;. Here is each screen and exactly what to tap.
               </p>
+              <a
+                href={ANDROID_APK_URL}
+                download
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm"
+                style={{ border: "1px solid rgba(129,140,248,0.4)", color: ACCENT }}
+              >
+                <Download size={15} /> Download the APK (v{APK_VERSION})
+              </a>
             </div>
 
             <div className="space-y-6">
@@ -317,15 +332,20 @@ export default function CortexInstallPage() {
               Ready when you are.
             </h2>
             <a
-              href={ANDROID_APK_URL}
-              download
+              href={PLAY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-sm transition-transform hover:-translate-y-0.5"
               style={{ background: ACCENT, color: "#000" }}
             >
-              <Download size={16} /> Download RightForce v{APK_VERSION}
+              <Smartphone size={16} /> Get RightForce on Google Play
             </a>
             <p className="mt-6 text-xs" style={{ color: "#52525B" }}>
-              Questions about a warning on your specific phone?{" "}
+              Prefer the direct file?{" "}
+              <a href="#direct-apk" style={{ color: ACCENT }}>
+                Verified APK v{APK_VERSION}
+              </a>
+              . Questions about a warning on your specific phone?{" "}
               <a href="mailto:contact@aegibit.com?subject=RightForce Android install" style={{ color: ACCENT }}>
                 contact@aegibit.com
               </a>{" "}

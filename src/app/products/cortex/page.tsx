@@ -39,10 +39,10 @@ import {
 const PAGE_PATH = "/products/cortex";
 const APP_URL = "https://cortex.aegibit.com";
 const REGISTER_URL = "https://cortex.aegibit.com/register";
-// The Android download now flows through /products/cortex/install (the
-// verified-install page), which links the branded /download/cortex-android
-// redirect (see next.config.ts) to the `cortex-latest` release asset.
-const ANDROID_VERSION = "1.1.0";
+// The Android install flows through /products/cortex/install, which leads
+// with the Google Play listing (live since 2026-12-12) and keeps the branded
+// /download/cortex-android redirect (see next.config.ts) to the
+// `cortex-latest` release asset as the verified direct-APK fallback.
 
 export const metadata: Metadata = buildMetadata({
   title: "Cortex: CRM, HR and Business Workflows",
@@ -360,7 +360,7 @@ export default function CortexPage() {
             </div>
             <p className="mt-6 text-xs" style={{ color: "#52525B" }}>
               Free Starter edition, up to 3 seats. Cortex runs in any modern browser, nothing to install. Prefer the field
-              app? Get the verified RightForce app (v{ANDROID_VERSION}) above - fingerprinted and independently scannable. On iPhone? Email us, an iOS build is on the way.
+              app? RightForce is on Google Play - one tap above, automatic updates. On iPhone? Email us, an iOS build is on the way.
             </p>
           </div>
         </section>
