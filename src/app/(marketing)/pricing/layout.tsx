@@ -8,16 +8,17 @@ import { buildMetadata } from "@/lib/seo";
  * homepage's, which the SEO audit flagged as a duplicate title).
  */
 export const metadata: Metadata = buildMetadata({
-  title: "Pricing: AEGIBIT Software and Security Plans",
+  title: "Pricing: RightForce HRMS, prOS.io Gym OS and PayMint",
   description:
-    "Explore PayMint plans for multi-branch expense management. Contact AEGIBIT for the scope and pricing of a custom software project.",
+    "RightForce HRMS from Rs 35 per employee per month with GPS attendance included, prOS.io gym software from Rs 699, PayMint expense vouchers at Rs 999 per branch. 30-day free trial.",
   path: "/pricing",
   keywords: [
     "AEGIBIT pricing",
+    "RightForce HRMS price per employee",
+    "HR software pricing India",
+    "gym management software price India",
     "PayMint price",
-    "Vestiq price",
-    "software development pricing India",
-    "cybersecurity pricing",
+    "attendance app pricing",
   ],
 });
 
