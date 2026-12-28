@@ -19,6 +19,7 @@ const COLS = {
     { label:"Platform",   href:"/features"            },
     { label:"Security",   href:"/security"            },
     { label:"Pricing",    href:"/pricing"             },
+    { label:"Compare",    href:"/compare"             },
     { label:"Status",     href:"/status"              },
     { label:"Changelog",  href:"/changelog"           },
   ],

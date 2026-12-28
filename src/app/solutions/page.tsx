@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://www.aegibit.com/solutions",
     siteName: "AEGIBIT",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
   },
   robots: { index: true, follow: true },
 };

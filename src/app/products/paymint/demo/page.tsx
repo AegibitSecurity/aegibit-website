@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://www.aegibit.com/products/paymint/demo",
     siteName: "AEGIBIT",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
   },
   robots: { index: true, follow: true },
 };

@@ -32,7 +32,7 @@ export function ComparisonPage({ comparison: c }: { comparison: Comparison }) {
   const winsHeadline = c.winsHeadline ?? "Multi-branch operations, end-to-end.";
   const ctaSubhead =
     c.ctaSubhead ??
-    "20-minute live demo. Same-day sandbox link. Free 14-day pilot, no credit card required.";
+    "20-minute live demo. Same-day sandbox link. ₹999/branch/month. Free 14-day pilot, no credit card required.";
 
   return (
     <main style={{ background: "#000" }}>

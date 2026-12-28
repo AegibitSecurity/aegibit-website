@@ -122,5 +122,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry(`/blog/${p.slug}`, 0.9, "weekly", new Date(p.date)),
   );
 
-  return [...staticPages, ...compare, ...solutions, ...blog];
+  return [...staticPages, entry("/compare", 0.8, "monthly"), ...compare, ...solutions, ...blog];
 }
