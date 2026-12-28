@@ -345,7 +345,7 @@ export const COMPARISONS: Comparison[] = [
         rows: [
           { feature: "Full P&L / balance sheet / cash flow", paymint: "-", competitor: "✓ Mature" },
           { feature: "Indian GST split (CGST/SGST/IGST)", paymint: "✓ Native", competitor: "Configurable" },
-          { feature: "Indian fiscal year (Apr–Mar)", paymint: "✓ Native (FY 2026-27)", competitor: "Configurable" },
+          { feature: "Indian fiscal year (April to March)", paymint: "✓ Native (FY 2026-27)", competitor: "Configurable" },
           { feature: "Tally-ready CSV export", paymint: "✓ 11 columns", competitor: "Indirect (CSV-only)" },
         ],
       },
@@ -490,23 +490,24 @@ export const COMPARISONS: Comparison[] = [
     ],
     paymintWins: [
       "Cortex runs the whole business, not just sales and marketing: CRM, invoicing, accounts-payable, HR, payroll, and attendance on one platform.",
-      "India-compliant payroll (PF, ESI, Professional Tax) and GST invoicing, which HubSpot does not do at all.",
+      "India-compliant payroll (PF, ESI, Professional Tax) and GST-aware invoicing in the same system as the CRM.",
       "Database-level tenant isolation from a cybersecurity-first company.",
       "A free Starter edition and transparent per-seat pricing without steep tier jumps.",
     ],
     title: "AEGIBIT Cortex vs HubSpot, Whole Business or Just CRM",
     description:
-      "Honest comparison of AEGIBIT Cortex and HubSpot. HubSpot is a great CRM and marketing platform; Cortex also runs invoicing, HR, payroll, and attendance in one system.",
+      "Honest comparison of AEGIBIT Cortex and HubSpot. HubSpot is a great CRM and marketing platform; Cortex adds HR, payroll, attendance, and GST-aware invoicing.",
     headline: "AEGIBIT Cortex vs HubSpot",
     subhead:
-      "HubSpot is excellent at CRM and marketing. But a growing business also has to invoice, pay staff, and track attendance. Here is the honest comparison of where each one fits.",
+      "HubSpot is excellent at CRM and marketing. But a growing business in India also has to run payroll, track attendance, and pay vendors. Here is where each one fits.",
     table: [
       {
         title: "Scope of the platform",
         rows: [
           { feature: "CRM and sales pipeline", paymint: "✓ Built in", competitor: "✓ Best-in-class" },
           { feature: "Marketing automation and campaigns", paymint: "-", competitor: "✓ Best-in-class", note: "If deep marketing automation is your priority, HubSpot leads. Cortex does not do marketing automation." },
-          { feature: "GST invoicing and accounts-payable", paymint: "✓ Built in", competitor: "-" },
+          { feature: "Invoicing", paymint: "✓ GST-aware", competitor: "✓ Included, not built around Indian GST", note: "HubSpot offers invoices and payment links, including on its free tools." },
+          { feature: "Accounts-payable: vendor bills and approvals", paymint: "✓ Built in", competitor: "Not its focus" },
           { feature: "HRMS, payroll, and attendance", paymint: "✓ Built in", competitor: "-" },
         ],
       },
@@ -515,7 +516,7 @@ export const COMPARISONS: Comparison[] = [
         rows: [
           { feature: "India-compliant payroll (PF, ESI, P-Tax)", paymint: "✓ Native", competitor: "-" },
           { feature: "Attendance with geofence, GPS, selfie", paymint: "✓ Native", competitor: "-" },
-          { feature: "GST-aware quoting and invoicing", paymint: "✓ Native", competitor: "-" },
+          { feature: "GST-aware quoting and invoicing", paymint: "✓ Native", competitor: "Quotes and invoices, GST set up by you" },
         ],
       },
       {
@@ -536,12 +537,12 @@ export const COMPARISONS: Comparison[] = [
     pickCompetitorIf: [
       "Marketing automation and inbound are your primary need.",
       "You want the largest CRM app ecosystem and community.",
-      "You do not need HR, payroll, or invoicing inside the same tool.",
+      "You do not need HR, payroll, or accounts-payable inside the same tool.",
     ],
     faqs: [
       { q: "Is Cortex a HubSpot alternative?", a: "For the CRM and sales side, yes, and Cortex goes further by also running invoicing, HR, payroll, and attendance in the same platform. If your main need is deep marketing automation, HubSpot is stronger there." },
-      { q: "Does HubSpot do payroll or invoicing?", a: "No. HubSpot is a CRM and marketing platform; it does not run Indian payroll, attendance, or GST invoicing. Cortex does all three, built in." },
-      { q: "Which is better value for an Indian SMB?", a: "If you need CRM plus back office (invoicing, HR, payroll) in one place, Cortex covers more for the money and starts free. If you only need CRM and marketing, HubSpot's free tier and marketing tools are excellent." },
+      { q: "Does HubSpot do payroll or invoicing?", a: "HubSpot does offer invoices and payment links. It does not run Indian payroll or attendance, which Cortex includes along with GST-aware invoicing." },
+      { q: "Which is better value for an Indian SMB?", a: "If you need CRM plus HR and payroll in one place, Cortex covers more ground. If you only need CRM and marketing, HubSpot's free tier and marketing tools are excellent." },
       { q: "Can I try Cortex free?", a: "Yes. Cortex has a free Starter edition for up to 3 seats with all core modules included. Open it at cortex.aegibit.com, nothing to install." },
     ],
   },
@@ -565,39 +566,40 @@ export const COMPARISONS: Comparison[] = [
       "Works offline on a desktop, no internet required.",
     ],
     paymintWins: [
-      "Cortex runs sales, CRM, invoicing, HR, payroll, and attendance, the operations Tally was never built for.",
+      "Cortex runs the sales pipeline, customer relationships, employee self-service, and field attendance around your accounts.",
       "Cloud and mobile, multi-user and multi-branch by design, with a live AI copilot.",
       "India-compliant payroll and field attendance built in, alongside your customer and sales data.",
       "Database-level security and a free Starter edition.",
     ],
     title: "AEGIBIT Cortex vs Tally, Operations vs Accounting",
     description:
-      "Honest comparison of AEGIBIT Cortex and Tally. Tally keeps your books; Cortex runs your operations, CRM, HR, payroll, and invoicing. Most businesses use both.",
+      "Honest comparison of AEGIBIT Cortex and Tally. Tally keeps your books; Cortex adds CRM, HR, field attendance, and approvals around them.",
     headline: "AEGIBIT Cortex vs Tally",
     subhead:
-      "Tally is excellent accounting software. But it was never meant to run your sales, your people, or your payroll. Here is the honest comparison, and why many businesses use both.",
+      "Tally is excellent accounting software with solid statutory payroll. Cortex covers the sales, HR, and field work around the books. Here is where each one fits, and how they sit side by side.",
     table: [
       {
         title: "What each is built for",
         rows: [
           { feature: "Double-entry accounting and GST filing", paymint: "-", competitor: "✓ Deep and trusted", note: "Cortex is not an accounting ledger. For the books and CA filing, Tally leads. Cortex can export clean data to it." },
           { feature: "CRM, sales pipeline, and quoting", paymint: "✓ Built in", competitor: "-" },
-          { feature: "HRMS, payroll, and attendance", paymint: "✓ Built in", competitor: "-" },
+          { feature: "Employee self-service, onboarding, and leave requests", paymint: "✓ Built in", competitor: "Not its focus", note: "TallyPrime does include payroll and attendance entry for salary calculation." },
           { feature: "Customer support inbox and operations", paymint: "✓ Built in", competitor: "-" },
         ],
       },
       {
         title: "How it runs",
         rows: [
-          { feature: "Cloud and mobile access from anywhere", paymint: "✓ Web + Android", competitor: "Desktop; cloud variant at extra cost" },
-          { feature: "Multi-user and multi-branch by design", paymint: "✓ Native, role-based", competitor: "Add-ons / separate setups" },
+          { feature: "Cloud and mobile access from anywhere", paymint: "✓ Web + Android", competitor: "Desktop first; Tally also offers cloud access" },
+          { feature: "Multi-user and multi-branch by design", paymint: "✓ Native, role-based", competitor: "Multi-user needs the Gold licence" },
           { feature: "AI copilot across the platform", paymint: "✓", competitor: "-" },
         ],
       },
       {
         title: "India fit and security",
         rows: [
-          { feature: "Payroll with PF, ESI, Professional Tax", paymint: "✓ Built in", competitor: "-" },
+          { feature: "Payroll with PF, ESI, Professional Tax", paymint: "✓ Built in", competitor: "✓ Built in", note: "TallyPrime has mature statutory payroll, posted straight to the books." },
+          { feature: "Field attendance with GPS, geofence, and selfie", paymint: "✓ Built in", competitor: "Attendance is entered, not captured in the field" },
           { feature: "GST-aware quoting and invoicing", paymint: "✓ Built in", competitor: "✓ Accounting side" },
           { feature: "Database-level multi-tenant isolation", paymint: "✓ PostgreSQL RLS", competitor: "Local file / deployment dependent" },
           { feature: "Free starting edition", paymint: "✓ Free up to 3 seats", competitor: "Paid licence" },
@@ -612,12 +614,12 @@ export const COMPARISONS: Comparison[] = [
     pickCompetitorIf: [
       "Your core need is deep accounting, statutory books, and GST return filing.",
       "Your CA and finance team work entirely in Tally and you want to keep that.",
-      "You do not need CRM, HR, or payroll in the same tool.",
+      "Entering attendance and running payroll inside your accounts is enough for your team.",
     ],
     faqs: [
-      { q: "Does Cortex replace Tally?", a: "Not for accounting. Tally keeps your books and files GST; it does that extremely well. Cortex runs the operations around the books, sales, CRM, invoicing, HR, payroll, and attendance. Many businesses use Cortex for operations and Tally for accounting, and move clean data between them." },
+      { q: "Does Cortex replace Tally?", a: "Not for accounting. Tally keeps your books and files GST; it does that extremely well. Cortex runs the operations around the books, sales, CRM, invoicing, HR, payroll, and attendance. The two can sit side by side: Cortex for daily operations, Tally for accounting." },
       { q: "Can Cortex do GST invoicing like Tally?", a: "Cortex does GST-aware quoting and invoicing for your sales operations. For full double-entry accounting and GST return filing, Tally remains the specialist." },
-      { q: "Why would an SMB add Cortex if it has Tally?", a: "Because Tally does not run your sales pipeline, your customer relationships, your HR, or your payroll and attendance. Cortex puts all of that on one modern cloud platform, which Tally was never designed to do." },
+      { q: "Why would an SMB add Cortex if it has Tally?", a: "Tally handles accounting, GST, and statutory payroll well. Cortex adds what sits around the books: a sales pipeline, customer records, employee self-service, approvals, and GPS and selfie attendance for field teams, in the browser and on Android." },
       { q: "Can I try Cortex free?", a: "Yes. Cortex has a free Starter edition for up to 3 seats with all core modules included. Open it at cortex.aegibit.com, nothing to install." },
     ],
   },
@@ -675,7 +677,7 @@ export const COMPARISONS: Comparison[] = [
         rows: [
           { feature: "Database-level multi-tenant isolation", paymint: "✓ PostgreSQL RLS", competitor: "✓ Enterprise-grade" },
           { feature: "AI copilot", paymint: "✓ Across the platform", competitor: "✓ Einstein (higher tiers)" },
-          { feature: "Free starting edition", paymint: "✓ Free up to 3 seats", competitor: "-" },
+          { feature: "Free starting edition", paymint: "✓ Free up to 3 seats", competitor: "✓ Free Suite, up to 2 users" },
           { feature: "Total cost for SMB / mid-market", paymint: "Transparent, affordable per seat", competitor: "High, rises with add-ons and seats" },
         ],
       },
@@ -693,7 +695,7 @@ export const COMPARISONS: Comparison[] = [
     faqs: [
       { q: "Is Cortex a Salesforce alternative?", a: "For SMB and mid-market, yes. Cortex gives you a strong CRM plus invoicing, HR, payroll, and attendance in one platform, without the admins, consultants, and cost Salesforce usually involves. For large enterprises needing deep customization, Salesforce remains more powerful." },
       { q: "What does Salesforce do that Cortex does not?", a: "Salesforce offers far deeper enterprise customization, a vast AppExchange ecosystem, and scale for the largest organizations. Cortex focuses on running the core of an SMB or mid-market business simply and affordably on one platform." },
-      { q: "Is Cortex cheaper than Salesforce?", a: "For SMB and mid-market, substantially. Cortex has a free Starter edition and transparent per-seat pricing with all core modules included, where Salesforce cost rises quickly across tiers, seats, and add-ons." },
+      { q: "Is Cortex cheaper than Salesforce?", a: "It depends on what you need. Both have a free starting edition. Compare the total for your team size, including any add-ons for HR, payroll, or invoicing, using each vendor's current price page." },
       { q: "Can I try Cortex free?", a: "Yes. Cortex has a free Starter edition for up to 3 seats with all core modules included. Open it at cortex.aegibit.com, nothing to install." },
     ],
   },

@@ -216,7 +216,7 @@ export default function DpdpPage() {
               delete your personal data from our active systems
               within 30 days. Sub-processor deletion may take
               additional time depending on their published deletion
-              SLAs (typically 30–90 days). Backups containing your
+              SLAs (typically 30 to 90 days). Backups containing your
               data are deleted on the next scheduled backup rotation.
             </P>
           </Section>
