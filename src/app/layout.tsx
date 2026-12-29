@@ -5,6 +5,7 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { ClarityAnalytics } from "@/components/shared/ClarityAnalytics";
+import { GoogleAnalytics } from "@/components/shared/GoogleAnalytics";
 import { ConsentedAnalytics } from "@/components/shared/ConsentedAnalytics";
 import { ConsentBanner } from "@/components/shared/ConsentBanner";
 import { TrackingProvider } from "@/components/shared/TrackingProvider";
@@ -112,6 +113,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ConsentBanner />
         <ConsentedAnalytics />
         <ClarityAnalytics />
+        <GoogleAnalytics />
       </body>
     </html>
   );

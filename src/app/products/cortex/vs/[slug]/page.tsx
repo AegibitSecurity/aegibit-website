@@ -35,7 +35,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: alt.title,
       description: alt.metaDescription,
     },
-    robots: { index: true, follow: true },
+    // Near-duplicate template pages (same checklist, vendor name swapped).
+    // Kept for visitors and internal links, withheld from the index until
+    // each page carries its own verified comparison content.
+    robots: { index: false, follow: true },
   };
 }
 

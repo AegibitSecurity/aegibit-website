@@ -1,6 +1,7 @@
 "use client";
 
 import { hasAnalyticsConsent } from "@/lib/consent";
+import { sendGaEvent } from "@/lib/ga";
 import { useVisitorStore } from "@/stores/visitor-store";
 import type { VisitorEventType } from "@/lib/validators";
 
@@ -40,6 +41,11 @@ export function track(
   pageOverride?: string,
 ): void {
   if (typeof window === "undefined" || !hasAnalyticsConsent()) return;
+
+  // Mirror the event to GA4 when it is enabled and loaded. Only
+  // allow-listed labels are forwarded (see gaEventParams), never
+  // free text or contact details.
+  sendGaEvent(eventType, data);
 
   // Read visitorId from the zustand store directly, works outside
   // React components (e.g. inline event handlers in server-rendered

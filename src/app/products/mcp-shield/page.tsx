@@ -5,6 +5,13 @@ import { TrackedLink } from "@/components/shared/TrackedLink";
 import { McpScannerSection } from "@/components/sections/mcp-shield/McpScannerSection";
 import { DownloadStats } from "@/components/shared/DownloadStats";
 import { Shield, ExternalLink, ArrowRight, Eye, Lock, Search } from "lucide-react";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { breadcrumbSchema, graph, softwareSchema } from "@/lib/structured-data";
+
+const MCP_SHIELD_LD = graph(
+  softwareSchema({ name: "MCP Shield", description: "Security scanning tooling for Model Context Protocol servers from AEGIBIT.", path: "/products/mcp-shield", category: "SecurityApplication" }),
+  breadcrumbSchema([{ name: "MCP Shield", path: "/products/mcp-shield" }]),
+);
 
 export const metadata: Metadata = {
   title: "MCP Shield: Security Tools for MCP Servers",
@@ -75,6 +82,7 @@ export default async function McpShieldPage() {
   return (
     <>
       <Navbar />
+      <JsonLd data={MCP_SHIELD_LD} />
       <main id="main-content" style={{ background: "#000", color: "#fff" }}>
         {/* ─────────── Hero ─────────── */}
         <section

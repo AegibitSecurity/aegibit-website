@@ -9,22 +9,30 @@ import { GovRegistrations } from "@/components/sections/GovRegistrations";
 import { HomeCTA }          from "@/components/sections/HomeCTA";
 
 import { COMPANY_DESCRIPTION, PRODUCT_CATALOG } from "@/content/product-catalog";
-const HOME_JSON_LD = {
- "@context": "https://schema.org", "@type": "Organization",
- "@id": "https://www.aegibit.com/#org", name: "AEGIBIT Global Consulting", alternateName: "AEGIBIT",
- url: "https://www.aegibit.com", logo: "https://www.aegibit.com/icon.svg", description: COMPANY_DESCRIPTION,
- contactPoint: { "@type": "ContactPoint", email: "contact@aegibit.com", contactType: "sales" },
- hasOfferCatalog: { "@type": "OfferCatalog", name: "AEGIBIT products", itemListElement: PRODUCT_CATALOG.map(p => ({ "@type": "Offer", itemOffered: { "@type": "SoftwareApplication", name: p.name, description: p.description, url: `https://www.aegibit.com${p.href}` } })) }
-};
+import { JsonLd } from "@/components/shared/JsonLd";
+import { ORG_ID, graph, organizationSchema, webSiteSchema } from "@/lib/structured-data";
+const HOME_JSON_LD = graph(
+  {
+    "@type": "Organization",
+    "@id": ORG_ID, name: "AEGIBIT Global Consulting", alternateName: "AEGIBIT",
+    url: "https://www.aegibit.com", logo: "https://www.aegibit.com/icon.svg", description: COMPANY_DESCRIPTION,
+    slogan: organizationSchema.slogan,
+    foundingDate: organizationSchema.foundingDate,
+    identifier: organizationSchema.identifier,
+    address: organizationSchema.address,
+    knowsAbout: organizationSchema.knowsAbout,
+    sameAs: organizationSchema.sameAs,
+    contactPoint: { "@type": "ContactPoint", email: "contact@aegibit.com", contactType: "sales" },
+    hasOfferCatalog: { "@type": "OfferCatalog", name: "AEGIBIT products", itemListElement: PRODUCT_CATALOG.map(p => ({ "@type": "Offer", itemOffered: { "@type": "SoftwareApplication", name: p.name, description: p.description, url: `https://www.aegibit.com${p.href}` } })) }
+  },
+  webSiteSchema(COMPANY_DESCRIPTION),
+);
 
 export default function HomePage() {
   return (
     <>
       <Navbar />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOME_JSON_LD) }}
-      />
+      <JsonLd data={HOME_JSON_LD} />
 
       <main id="main-content">
         {/* 1 */ }<HeroSection />

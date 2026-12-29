@@ -5,6 +5,22 @@ import { SITE_URL } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { ORG_ID, breadcrumbSchema, graph } from "@/lib/structured-data";
+
+const BLOG_LD = graph(
+  {
+    "@type": "Blog",
+    "@id": `${SITE_URL}/blog#blog`,
+    url: `${SITE_URL}/blog`,
+    name: "AEGIBIT Blog",
+    description: "Articles on business software, security and AI workflows from AEGIBIT Global Consulting.",
+    inLanguage: "en",
+    publisher: { "@id": ORG_ID },
+    blogPost: blogPosts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `${SITE_URL}/blog/${p.slug}`, datePublished: p.date })),
+  },
+  breadcrumbSchema([{ name: "Blog", path: "/blog" }]),
+);
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -29,6 +45,7 @@ export default function BlogPage() {
   return (
     <>
       <Navbar />
+      <JsonLd data={BLOG_LD} />
       <main id="main-content" className="bg-[#000] min-h-screen">
         <section className="pt-40 pb-16 px-6 max-w-4xl mx-auto">
           <span className="mono-label text-[#F97316] block mb-6">Blog</span>

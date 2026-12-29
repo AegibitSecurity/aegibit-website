@@ -2,6 +2,9 @@ import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { breadcrumbSchema, graph, webPageSchema } from "@/lib/structured-data";
+const SECURITY_LD = graph(webPageSchema({ name: "Trust and Security at AEGIBIT", description: "AEGIBIT business identity, website security controls and how project enquiries are handled.", path: "/security" }), breadcrumbSchema([{ name: "Trust and Security", path: "/security" }]));
 
 export const metadata = buildMetadata({ title: "Trust & Security", description: "Verify AEGIBIT's business identity, review website security controls and understand how project enquiries are handled.", path: "/security" });
 
@@ -13,7 +16,7 @@ const CONTROLS = [
 ];
 
 export default function SecurityPage() {
-  return <><Navbar /><main id="main-content" className="bg-black text-white px-6 pt-36 pb-24">
+  return <><Navbar /><JsonLd data={SECURITY_LD} /><main id="main-content" className="bg-black text-white px-6 pt-36 pb-24">
     <div className="max-w-5xl mx-auto">
       <p className="text-orange-400 uppercase tracking-widest text-sm mb-5">Trust &amp; security</p>
       <h1 className="text-4xl md:text-6xl font-semibold tracking-tight mb-6">Know who you are working with.</h1>

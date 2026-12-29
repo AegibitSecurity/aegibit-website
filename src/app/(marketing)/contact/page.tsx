@@ -2,11 +2,19 @@ import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MultiStepForm } from "@/components/conversion/MultiStepForm";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { breadcrumbSchema, graph, webPageSchema } from "@/lib/structured-data";
+
+const CONTACT_LD = graph(
+  webPageSchema({ type: "ContactPage", name: "Contact AEGIBIT Global Consulting", description: "Share a software, website or workflow requirement with AEGIBIT Global Consulting in Kolkata, or email contact@aegibit.com.", path: "/contact" }),
+  breadcrumbSchema([{ name: "Contact", path: "/contact" }]),
+);
 
 export default function ContactPage() {
   return (
     <>
       <Navbar />
+      <JsonLd data={CONTACT_LD} />
       <main id="main-content" className="pt-32 pb-16 px-6 lg:px-10">
         <div className="max-w-md mx-auto">
           <span className="mono-label text-[#F97316] block mb-4">Contact</span>
