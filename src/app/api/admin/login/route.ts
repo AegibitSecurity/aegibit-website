@@ -4,15 +4,12 @@ import { getIronSession } from "iron-session";
 import { getSessionOptions, type AdminSession } from "@/lib/session";
 import { verifyPassword } from "@/lib/auth";
 import { checkRateLimit, leadLimiter } from "@/lib/rate-limiter";
+import { isSafeReturnPath } from "@/lib/return-path";
 
 export const dynamic = "force-dynamic";
 
 function redirectTo(req: NextRequest, path: string): NextResponse {
   return NextResponse.redirect(new URL(path, req.url), { status: 303 });
-}
-
-function isSafeReturnPath(path: string | null): path is string {
-  return Boolean(path && path.startsWith("/") && !path.startsWith("//"));
 }
 
 export async function POST(req: NextRequest) {
@@ -47,7 +44,6 @@ export async function POST(req: NextRequest) {
   session.loggedInAt = Date.now();
   await session.save();
 
-  const target =
-    typeof from === "string" && isSafeReturnPath(from) ? from : "/dashboard";
+  const target = isSafeReturnPath(from) ? from : "/dashboard";
   return redirectTo(req, target);
 }
