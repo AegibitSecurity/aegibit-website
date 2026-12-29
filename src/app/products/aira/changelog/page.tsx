@@ -66,12 +66,25 @@ async function fetchAiraReleases(): Promise<GitHubRelease[]> {
     );
     if (!res.ok) return [];
     const all = (await res.json()) as GitHubRelease[];
-    return all.filter(
-      (r) => r.tag_name.startsWith("aira-v") && !r.draft,
-    );
+    return all
+      .filter((r) => r.tag_name.startsWith("aira-v") && !r.draft)
+      .map((r) => ({
+        ...r,
+        name: r.name ? plainDashes(r.name) : r.name,
+        body: r.body ? plainDashes(r.body) : r.body,
+      }));
   } catch {
     return [];
   }
+}
+
+// Release notes are written on GitHub and can contain long dashes. The site
+// style uses none, so they are replaced before the text is shown: a long dash
+// between words becomes a comma, a range dash becomes a hyphen.
+function plainDashes(text: string): string {
+  return text
+    .replace(/\s*\u2014\s*/g, ", ")
+    .replace(/\u2013/g, "-");
 }
 
 function findInstaller(assets: GitHubAsset[]): GitHubAsset | undefined {
