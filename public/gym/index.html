@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>prOS.io, the gym operating system | AEGIBIT</title>
+<meta name="description" content="A door that knows who is walking in, a live view of your floor, and renewals that never go quiet. prOS.io by AEGIBIT, made for gym owners.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#050505">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Run your gym. Not the front desk.">
+<meta property="og:description" content="See prOS.io, the gym operating system, in 47 seconds.">
+<meta property="og:image" content="https://www.aegibit.com/gym/poster.jpg">
+<meta property="og:url" content="https://www.aegibit.com/gym">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/gym/geist.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Geist;src:url(/gym/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#050505;--ink:#fff;--mute:#a3a09c;--line:rgba(255,255,255,.1);--or:#F97316;--orl:#FB923C;--pad:clamp(22px,6vw,112px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}img,video{display:block;max-width:100%;height:auto}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:600;letter-spacing:-.038em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(46px,8.8vw,148px)}h2{font-size:clamp(38px,5.6vw,88px)}h3{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.o{color:var(--or)}.m{color:var(--mute)}.lead{font-size:clamp(19px,1.7vw,25px);line-height:1.5;color:#cfccc8;text-wrap:pretty}
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.s{background:rgba(5,5,5,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.brand{display:flex;align-items:center;gap:12px}.brand svg{width:26px;height:26px}.wm{letter-spacing:.22em;font-weight:500;font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--or);color:#140700;font-weight:600;padding:15px 26px;border-radius:999px;font-size:17px;letter-spacing:-.01em;transition:background .2s,transform .2s;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--orl);transform:translateY(-1px)}.btn.g{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}.btn.g:hover{background:rgba(255,255,255,.14)}
+.btn.sm{padding:10px 18px;font-size:15px}a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(--orl);outline-offset:4px;border-radius:12px}
+section{position:relative;padding:clamp(88px,12vw,190px) var(--pad)}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(48px,7vw,92px);overflow:hidden;isolation:isolate}
+.hero .bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:drift 22s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,5,5,.5) 0,rgba(5,5,5,0) 26%,rgba(5,5,5,.25) 48%,rgba(5,5,5,.94) 88%,#050505 100%)}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.1) translateY(-1.2%)}}
+.hero p{max-width:33em;margin:26px 0 34px}.row{display:flex;flex-wrap:wrap;gap:14px}
+.film{padding-top:0}.player{position:relative;border-radius:clamp(14px,1.6vw,26px);overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line),0 40px 140px -30px rgba(249,115,22,.38);aspect-ratio:16/9}
+.player video{width:100%;height:100%;object-fit:cover}.play{position:absolute;inset:0;border:0;background:rgba(0,0,0,.12);cursor:pointer;display:grid;place-items:center;color:#fff;font-family:inherit;width:100%}
+.play span{display:grid;place-items:center;width:clamp(76px,8.5vw,132px);aspect-ratio:1;border-radius:50%;background:var(--or);box-shadow:0 0 0 14px rgba(249,115,22,.2),0 12px 60px rgba(249,115,22,.5);transition:transform .25s}.play:hover span{transform:scale(1.06)}.play svg{width:36%;margin-left:8%}
+.cap{font-size:15px;color:var(--mute);margin-top:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,7vw,120px);align-items:center}.two>*{min-width:0}.txt h2{margin-bottom:28px}.txt .lead{max-width:30em}
+.shot{border-radius:clamp(14px,1.6vw,26px);overflow:hidden;box-shadow:0 0 0 1px var(--line)}.shot img{width:100%}
+.quiet{padding-bottom:clamp(40px,5vw,80px)}.lines{display:grid;gap:0;margin-top:clamp(44px,6vw,88px);border-top:1px solid var(--line)}
+.lines div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;padding:30px 0;border-bottom:1px solid var(--line)}.lines h3{font-size:clamp(23px,2.3vw,34px)}.lines p{color:var(--mute);max-width:34em}
+.full{padding:0}.full .im{position:relative;height:min(92svh,56.25vw);overflow:hidden}.full .im img{width:100%;height:100%;object-fit:cover}.full .im:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#050505 0,transparent 20%,transparent 55%,#050505 100%)}
+.full .ov{position:relative;z-index:2;padding:0 var(--pad) clamp(40px,6vw,90px);margin-top:clamp(-120px,-7vw,-40px);display:grid;grid-template-columns:1.1fr 1fr;gap:20px clamp(28px,5vw,90px);align-items:end}.full .ov p{margin:0 0 .4em}.full .ov p{max-width:32em}
+.verd{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.6vw,24px);margin-top:clamp(44px,6vw,84px)}.verd figure{margin:0}.verd figcaption{padding:20px 4px 0;font-size:19px;line-height:1.45}.verd b{font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(28px,4vw,72px);margin-top:clamp(44px,6vw,84px)}.grid div{border-top:1px solid var(--line);padding:26px 0 44px}.grid p{color:var(--mute);margin-top:10px;font-size:17px}
+.priv{background:#0c0a09}.priv ul{list-style:none;margin:0;padding:0}.priv li{padding:22px 0;border-top:1px solid var(--line);color:#d9d6d2}.priv li:last-child{border-bottom:1px solid var(--line)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,72px);margin-top:clamp(44px,6vw,84px)}.steps div{counter-increment:s}.steps div:before{content:counter(s);display:block;font-size:clamp(64px,7vw,112px);font-weight:600;letter-spacing:-.05em;line-height:1;color:var(--or);margin-bottom:22px}.steps p{color:var(--mute);margin-top:10px}
+.end{text-align:center;padding-top:clamp(110px,15vw,240px);padding-bottom:clamp(110px,15vw,220px);background:radial-gradient(60% 70% at 50% 100%,rgba(249,115,22,.34),transparent 70%)}.end .lead{margin:26px auto 40px;max-width:30em}.end .row{justify-content:center}
+footer{padding:44px var(--pad) 60px;border-top:1px solid var(--line);font-size:15px;line-height:1.65;color:var(--mute);display:grid;grid-template-columns:1fr 1.5fr;gap:40px}footer a{text-decoration:underline;text-underline-offset:3px}footer p+p{margin-top:10px}
+.r{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.r.in,.nojs .r{opacity:1;transform:none}
+@media(max-width:860px){.two,.steps,footer{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.lines div{grid-template-columns:1fr;gap:10px}.full .im{height:auto}.full .im img{height:auto;aspect-ratio:4/3;object-position:35% 50%}.full .im:after{background:linear-gradient(180deg,#050505 0,transparent 20%,transparent 70%,#050505 100%)}.full .ov{grid-template-columns:1fr;margin-top:-6px;padding-bottom:60px}body{font-size:17px}.verd{grid-template-columns:1fr}.verd figure+figure{margin-top:18px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.hero .btn{width:100%;justify-content:center}header .btn{padding:9px 15px}}
+@media(prefers-reduced-motion:reduce){.hero .bg{animation:none}.r{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media print{@page{size:1440px 900px;margin:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}header{position:absolute;background:none!important}header .btn,.play{display:none}.r{opacity:1!important;transform:none!important}section{break-inside:avoid;break-after:page;height:900px;min-height:0;overflow:hidden}section{padding-top:80px;padding-bottom:70px;display:flex;flex-direction:column;justify-content:center}.film{padding:60px 170px}.full{display:block;padding:0!important}.full .im{height:640px}.full .ov{margin-top:-20px;padding-bottom:0}.hero{justify-content:flex-end}.hero .bg{animation:none}.end{break-after:auto;height:690px;padding:0}footer{height:210px;padding-top:26px;padding-bottom:20px;font-size:14px}.player video{display:none}.player:before{content:"";position:absolute;inset:0;background:url(/gym/poster.jpg) center/cover}h2{font-size:72px}.verd{margin-top:34px;gap:20px}.verd .shot{max-height:470px}.lines,.grid,.steps{margin-top:44px}.lines div{padding:24px 0}.grid div{padding:20px 0 26px}}
+</style>
+</head>
+<body class="nojs"><script>document.body.className=""</script>
+<header id="h"><a class="brand" href="https://www.aegibit.com" aria-label="AEGIBIT home"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M286 100 224 130 124 426h72Z" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><path d="m272 162 56 20 60 244h-66Z" fill="#F97316" stroke="#F97316" stroke-width="16" stroke-linejoin="round"/></svg><span class="wm">AEGI<span class="o">BIT</span></span></a><a class="btn sm" href="#demo">Book a demo</a></header>
+
+<main>
+<section class="hero"><img class="bg" src="/gym/hero.jpg" alt="" width="1920" height="1080" fetchpriority="high">
+<h1>Run your gym. <br><span class="o">Not the front desk.</span></h1>
+<p class="lead">prOS.io is the gym operating system. It knows who is walking in, whose plan has run out and who has stopped coming, so you hear about it in time.</p>
+<div class="row"><a class="btn" href="#film">Watch the film</a><a class="btn g" href="#demo">Book a demo</a></div></section>
+
+<section class="film" id="film"><div class="player r"><video id="v" preload="none" playsinline poster="/gym/poster.jpg" width="1920" height="1080"><source src="/gym/pros-io-film.mp4" type="video/mp4"><track kind="captions" src="/gym/captions.vtt" srclang="en" label="English"></video><button class="play" id="p" aria-label="Play the film, 47 seconds, with sound"><span><svg viewBox="0 0 24 24" fill="#140700" aria-hidden="true"><path d="M5 3.2v17.6c0 .9 1 1.5 1.8 1L21 13c.8-.5.8-1.6 0-2L6.8 2.2C6 1.7 5 2.3 5 3.2Z"/></svg></span></button></div>
+<p class="cap">47 seconds, with sound. The voice-over is AI-generated. Screens show sample data, not a real gym.</p></section>
+
+<section class="quiet"><h2 class="r">Gyms lose money <span class="o">quietly.</span></h2>
+<div class="lines"><div class="r"><h3>An expired member walks past the desk.</h3><p>It is rush hour. Nobody wants to stop a regular and ask. So nobody does.</p></div><div class="r"><h3>A renewal slips by a week, then a month.</h3><p>The plan ended on a Tuesday. The register still says active.</p></div><div class="r"><h3>A regular stops coming.</h3><p>You find out when they do not renew. By then they have already decided.</p></div></div></section>
+
+<section class="full"><div class="im"><img src="/gym/scan.jpg" alt="A glowing outline of a face in front of the prOS.io door screen" loading="lazy" width="1920" height="1080"></div><div class="ov"><h2 class="r">One look at the door.</h2><p class="lead r">An Android tablet at your entrance recognises each member by face and checks their plan on the spot. No cards to lose, no register to sign.</p></div></section>
+
+<section><h2 class="r">The screen says it. So your team doesn't have to.</h2>
+<div class="verd"><figure class="r"><div class="shot"><img src="/gym/granted.jpg" alt="Door screen reading Welcome back, Riya. Entry granted." loading="lazy" width="1200" height="900"></div><figcaption><b>Plan running?</b> <span class="m">A greeting by name, and the visit is recorded.</span></figcaption></figure><figure class="r"><div class="shot"><img src="/gym/expired.jpg" alt="Door screen reading Hello, Karan. Your membership has expired. Renew to continue your access." loading="lazy" width="1200" height="900"></div><figcaption><b>Plan ended yesterday?</b> <span class="m">The screen says so, from the very next day, for everyone alike.</span></figcaption></figure></div>
+<p class="cap r">prOS.io shows the result on the screen. Your team stays in charge of the door itself.</p></section>
+
+<section class="full"><div class="im"><img src="/gym/live.jpg" alt="Laptop with the prOS.io dashboard: members on the floor, renewal alerts and today's numbers" loading="lazy" width="1920" height="1080"></div><div class="ov"><h2 class="r">Your gym, live. <span class="o">Wherever you are.</span></h2><p class="lead r">Who is inside. Whose plan is about to end. What this month has earned. The renewal list refreshes every 30 seconds, and a daily brief is ready at 8 in the morning.</p></div></section>
+
+<section class="two"><div class="txt"><h2 class="r">Renewals that ask for themselves.</h2><p class="lead r">Before a plan ends, prOS.io can send the member a friendly WhatsApp reminder from your gym's own number.</p><p class="cap r">Needs your gym's own WhatsApp Business number and each member's consent. WhatsApp may charge for messages.</p></div><div class="shot r"><img src="/gym/reminder.jpg" alt="Phone showing a membership reminder from a sample gym called Iron Temple" loading="lazy" width="1400" height="1050"></div></section>
+
+<section><h2 class="r">Everything else, in the same place.</h2>
+<div class="grid"><div class="r"><h3>Notices who has gone quiet</h3><p>Each member is compared with their own usual routine, so a missed week stands out for the right person.</p></div><div class="r"><h3>Payments and receipts</h3><p>Record a payment at the desk and give a proper PDF receipt.</p></div><div class="r"><h3>Trainer and staff attendance</h3><p>Your team clocks in and out at the same tablet.</p></div><div class="r"><h3>Classes and bookings</h3><p>Plan sessions, take bookings and see who is coming.</p></div><div class="r"><h3>Enquiries</h3><p>Walk-ins and new enquiries are kept in one list until someone follows up.</p></div><div class="r"><h3>When the internet drops</h3><p>The door keeps checking members for a short while, then says clearly that it is offline.</p></div></div></section>
+
+<section class="priv two"><div class="txt"><h2 class="r">A face is personal. We treat it that way.</h2><p class="lead r">Face check-in is used only for members who agree to it.</p></div><ul class="r"><li>The photo used to recognise a member stays on your tablet.</li><li>What reaches our servers is an encrypted face template, not the picture.</li><li>Each gym's records are kept separate from every other gym's.</li></ul></section>
+
+<section><h2 class="r">Up and running in three steps.</h2>
+<div class="steps"><div class="r"><h3>Show us your gym</h3><p>A short call. You tell us how your desk works today, we show you prOS.io live.</p></div><div class="r"><h3>Bring your members in</h3><p>Send us your member list and we import it, with plans and end dates.</p></div><div class="r"><h3>Put a tablet at the door</h3><p>Pair it once. Members add their face on their next visit.</p></div></div></section>
+
+<section class="end" id="demo"><h2 class="r">See it with <span class="o">your own gym in mind.</span></h2><p class="lead r">Twenty minutes, on a call, at a time that suits you. No obligation.</p><div class="row r"><a class="btn" href="mailto:sales@aegibit.com?subject=prOS.io%20demonstration%20for%20my%20gym">Email us for a time</a><a class="btn g" href="https://www.aegibit.com/contact">Use the contact form</a></div></section>
+</main>
+
+<footer><div><p><span class="wm" style="color:#fff">AEGI<span class="o">BIT</span></span></p><p>AEGIBIT Global Consulting<br>89 Bidhan Sarani, Shyambazar<br>Kolkata, West Bengal 700004, India</p></div><div><p>Got an email from us and do not want another? Reply with the word "stop" and we will not write again.</p><p>Every person, gym and number shown here is made up. The film's voice is AI-generated; its music was composed for it. This page uses no cookies and no trackers. <a href="https://www.aegibit.com/privacy">Privacy policy</a></p></div></footer>
+<script>
+(function(){var h=document.getElementById("h"),v=document.getElementById("v"),p=document.getElementById("p");function s(){h.className=scrollY>40?"s":""}addEventListener("scroll",s,{passive:true});s();
+p.onclick=function(){p.style.display="none";v.controls=true;v.play();v.focus()};v.onended=function(){v.controls=false;v.load();p.style.display=""};
+if(!("IntersectionObserver" in window)){document.querySelectorAll(".r").forEach(function(e){e.classList.add("in")});return}
+var o=new IntersectionObserver(function(a){a.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});document.querySelectorAll(".r").forEach(function(e){o.observe(e)})})();
+</script>
+</body></html>

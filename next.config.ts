@@ -76,7 +76,20 @@ const nextConfig: NextConfig = {
           "https://github.com/AegibitSecurity/aegibit-website/releases/download/gokart-latest/gokart.apk",
         permanent: false,
       },
+      // The first gym brochure was a PDF at this address. It is replaced by
+      // the /gym page; links already sent to gym owners keep working.
+      {
+        source: "/downloads/AEGIBIT-prOS-Gym-OS.pdf",
+        destination: "/gym",
+        permanent: false,
+      },
     ];
+  },
+  // Gym owners' brochure (prOS.io). A self-contained static page, kept apart
+  // from the main site on purpose: it is only for gym outreach, so nothing
+  // links to it and it carries no analytics, chat or site navigation.
+  async rewrites() {
+    return [{ source: "/gym", destination: "/gym/index.html" }];
   },
   async headers() {
     return [
