@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { GLOSSARY, getTerm } from "@/content/glossary";
+import { TrackedLink } from "@/components/shared/TrackedLink";
 
 /**
  * /glossary/[slug], reference-grade term pages (Sprint 1,
@@ -179,6 +180,28 @@ export default async function GlossaryTermPage({ params }: Props) {
             })}
           </div>
         </div>
+        <section className="mt-12 border-t border-[rgba(255,255,255,0.08)] pt-8" aria-labelledby="glossary-next-step">
+          <h2 id="glossary-next-step" className="text-xl font-semibold text-white mb-3">
+            Applying this in your business?
+          </h2>
+          <p className="text-[#A1A1AA] leading-relaxed mb-5">
+            Tell us the workflow, the people involved and what needs to change. We will review it and reply about product fit or a scoped project.
+          </p>
+          <div className="flex flex-wrap items-center gap-5">
+            <TrackedLink
+              href="/contact"
+              ctaId="glossary_contact"
+              ctaLabel="Discuss a project"
+              ctaSection={`glossary_${slug}`}
+              className="inline-block rounded-lg bg-orange-500 text-black font-semibold px-6 py-3"
+            >
+              Discuss a project
+            </TrackedLink>
+            <Link href="/services" className="text-sm text-[#F97316] hover:underline">
+              See our services →
+            </Link>
+          </div>
+        </section>
       </main>
       <Footer />
     </>

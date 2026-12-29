@@ -4,6 +4,13 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SOLUTIONS } from "@/content/solutions";
 import { ArrowRight, CalendarCheck, Sparkles } from "lucide-react";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { breadcrumbSchema, graph, itemListSchema } from "@/lib/structured-data";
+
+const SOLUTIONS_LD = graph(
+  itemListSchema("PayMint solutions", SOLUTIONS.map((s) => ({ name: s.title, path: `/solutions/${s.slug}` }))),
+  breadcrumbSchema([{ name: "Solutions", path: "/solutions" }]),
+);
 
 export const metadata: Metadata = {
   title: "Solutions, PayMint for Every Branch Operation",
@@ -26,6 +33,7 @@ export default function SolutionsIndexPage() {
   return (
     <>
       <Navbar />
+      <JsonLd data={SOLUTIONS_LD} />
       <main id="main-content" style={{ background: "#000" }}>
         {/* ── HERO ─────────────────────────────────────────────────── */}
         <section

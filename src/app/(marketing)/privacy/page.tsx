@@ -78,7 +78,7 @@ export default function PrivacyPage() {
               .
             </P>
             <P>
-              With your permission, Microsoft Clarity collects interactions for heatmaps and masked session recordings. Page text is masked, including chat and form content. Advertising storage consent is denied. You can turn off optional analytics using the footer control. Microsoft processes this analytics data under its privacy statement at privacy.microsoft.com.
+              With your permission, Microsoft Clarity collects interactions for heatmaps and masked session recordings. Page text is masked, including chat and form content. Advertising storage consent is denied. You can turn off optional analytics using the footer control. Microsoft processes this analytics data under its privacy statement at privacy.microsoft.com. Where Google Analytics 4 is enabled on this site, it also loads only with your permission and measures visits and enquiry journeys in aggregate. Advertising storage, ad personalisation and Google signals stay off. Google processes that data under its privacy policy at policies.google.com/privacy.
             </P><P>
               The rest of this page lists every data category we
               collect, where each one ends up, and what your rights

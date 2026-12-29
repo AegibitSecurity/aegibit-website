@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { PRICING_FAQ } from "@/content/pricing-faq";
+import { breadcrumbSchema, faqSchema, graph } from "@/lib/structured-data";
+
+// FAQPage restates the accordion that is visible on the page.
+const { "@context": _ctx, ...PRICING_FAQ_NODE } = faqSchema(PRICING_FAQ);
+void _ctx;
+const PRICING_LD = graph(PRICING_FAQ_NODE, breadcrumbSchema([{ name: "Pricing", path: "/pricing" }]));
 
 /**
  * Metadata layout for the pricing page. The page itself is a client
@@ -23,5 +31,10 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function PricingLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <JsonLd data={PRICING_LD} />
+      {children}
+    </>
+  );
 }

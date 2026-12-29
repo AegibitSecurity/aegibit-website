@@ -3,6 +3,13 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { AiraLanding } from "@/components/sections/aira/AiraLanding";
 import { DownloadStats } from "@/components/shared/DownloadStats";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { breadcrumbSchema, graph, softwareSchema } from "@/lib/structured-data";
+
+const AIRA_LD = graph(
+  softwareSchema({ name: "Aira", description: "Voice-controlled assistant for Windows desktops from AEGIBIT.", path: "/products/aira", category: "UtilitiesApplication", operatingSystem: "Windows" }),
+  breadcrumbSchema([{ name: "Aira", path: "/products/aira" }]),
+);
 
 export const metadata: Metadata = {
   title: "Aira, Voice control for your desktop",
@@ -44,6 +51,7 @@ export default async function AiraPage() {
   return (
     <>
       <Navbar />
+      <JsonLd data={AIRA_LD} />
       <main id="main-content">
         <AiraLanding />
         {/* Exact lifetime download count, counted by GitHub Releases */}

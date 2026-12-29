@@ -20,6 +20,11 @@ const SUPABASE_HOST = (() => {
 
 const CSP_CONNECT_SRC = [
   "https://*.clarity.ms",
+  // Google Analytics 4 collection endpoints. Only contacted after the
+  // visitor grants analytics consent and a measurement id is configured.
+  "https://*.google-analytics.com",
+  "https://*.analytics.google.com",
+  "https://*.googletagmanager.com",
   "'self'",
   // Vercel Web Analytics events POST to /_vercel/insights/event which
   // is same-origin (Vercel proxies it), so 'self' covers it. Listed
@@ -33,6 +38,7 @@ const CSP_CONNECT_SRC = [
 
 const CSP_SCRIPT_SRC = [
   "https://*.clarity.ms",
+  "https://www.googletagmanager.com", // GA4 loader, consent-gated
   "'self'",
   "'unsafe-inline'", // inline JSON-LD blocks; nonce migration filed as A-2
   // Vercel Web Analytics SDK (loaded only when Web Analytics is enabled
