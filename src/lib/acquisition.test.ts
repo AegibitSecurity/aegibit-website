@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { classifyChannel, referrerHost, summarizeAcquisition } from "./acquisition";
+import { classifyChannel, isContentPage, referrerHost, summarizeAcquisition } from "./acquisition";
 
 describe("referrerHost", () => {
   it("normalises hosts and tolerates junk", () => {
@@ -93,5 +93,35 @@ describe("summarizeAcquisition", () => {
     const empty = summarizeAcquisition([], []);
     expect(empty.visitors).toBe(0);
     expect(empty.channels.every((c) => c.visitors === 0 && c.conversion_pct === 0)).toBe(true);
+  });
+});
+
+describe("content measurement", () => {
+  it("recognises articles, guides, comparisons and reference pages", () => {
+    for (const page of ["/blog/some-article", "/glossary/audit-trail", "/compare/a-vs-b", "/solutions/x", "/international", "/international/", "/ai-agent-security?utm_source=x"]) {
+      expect(isContentPage(page)).toBe(true);
+    }
+    for (const page of ["/", "/pricing", "/blog", "/contact", "/products/paymint", "/internationally"]) {
+      expect(isContentPage(page)).toBe(false);
+    }
+  });
+  it("totals visitors and enquiries that began on content, enquiries first", () => {
+    const visitors = [
+      { id: "a", referrer: "https://www.google.com/", landing_page: "/blog/some-article" },
+      { id: "b", referrer: "https://chatgpt.com/", landing_page: "/international" },
+      { id: "c", referrer: null, landing_page: "/pricing" },
+      { id: "d", referrer: null, landing_page: "/blog/some-article?ref=x" },
+    ];
+    const s = summarizeAcquisition(visitors, [{ visitor_id: "b" }, { visitor_id: "c" }]);
+    expect(s.content).toEqual({ visitors: 3, enquiries: 1 });
+    expect(s.content_pages).toEqual([
+      { page: "/international", visitors: 1, enquiries: 1 },
+      { page: "/blog/some-article", visitors: 2, enquiries: 0 },
+    ]);
+  });
+  it("reports zero when nobody arrived on content", () => {
+    const s = summarizeAcquisition([{ id: "a", referrer: null, landing_page: "/" }], []);
+    expect(s.content).toEqual({ visitors: 0, enquiries: 0 });
+    expect(s.content_pages).toEqual([]);
   });
 });

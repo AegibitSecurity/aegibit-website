@@ -1,0 +1,121 @@
+{
+  "purpose": "The single list of articles for aegibit.com. One article is drafted at a time, in a pull request, and is published only when the founder merges it. See automation/CONTENT_ENGINE.md.",
+  "statuses": {
+    "idea": "Agreed topic, not yet written.",
+    "needs-facts": "Cannot be written honestly until the founder supplies the facts listed in 'needs'.",
+    "published": "Live on the blog. The slug must exist in src/content/posts."
+  },
+  "articles": [
+    {
+      "slug": "custom-software-vs-saas-decision-framework",
+      "title": "Custom Software or Off-the-Shelf SaaS? A Decision Framework",
+      "market": "global",
+      "audience": "Owner or manager of a growing business choosing between buying and building",
+      "targetQueries": ["custom software vs saas", "build vs buy software small business", "when to build custom software"],
+      "supports": "/services/custom-business-software",
+      "status": "published"
+    },
+    {
+      "slug": "hiring-software-development-company-india-checklist",
+      "title": "Hiring a Software Development Company in India: A Buyer's Checklist",
+      "market": "international",
+      "audience": "Business outside India evaluating an Indian development company",
+      "targetQueries": ["hire software development company in india", "outsource software development india checklist", "how to verify indian software company"],
+      "supports": "/international",
+      "status": "published"
+    },
+    {
+      "slug": "expense-approval-workflow-multi-branch",
+      "title": "How to Design an Expense Approval Workflow for Multiple Branches",
+      "market": "global",
+      "audience": "Finance lead or owner of a multi-branch business",
+      "targetQueries": ["expense approval workflow", "multi branch expense management", "expense approval process design"],
+      "supports": "/products/paymint",
+      "status": "published"
+    },
+    {
+      "slug": "software-requirements-brief-template",
+      "title": "How to Write a Software Requirements Brief a Developer Can Quote",
+      "market": "global",
+      "audience": "Non-technical buyer preparing to request quotes",
+      "targetQueries": ["software requirements brief", "how to write software requirements for developers", "software project brief template"],
+      "supports": "/contact",
+      "status": "idea"
+    },
+    {
+      "slug": "petty-cash-policy-multiple-branches",
+      "title": "A Petty Cash Policy for Businesses with Multiple Branches",
+      "market": "global",
+      "audience": "Finance lead controlling cash floats across locations",
+      "targetQueries": ["petty cash policy", "petty cash management multiple branches", "petty cash controls"],
+      "supports": "/solutions/multi-branch-petty-cash-management",
+      "status": "idea"
+    },
+    {
+      "slug": "outgrown-spreadsheets-signs",
+      "title": "Signs Your Business Has Outgrown Spreadsheets",
+      "market": "global",
+      "audience": "Owner running operations on shared spreadsheets",
+      "targetQueries": ["outgrown excel", "when to move from spreadsheets to software", "spreadsheet to database business"],
+      "supports": "/services/custom-business-software",
+      "status": "idea"
+    },
+    {
+      "slug": "software-development-contract-plain-guide",
+      "title": "What a Software Development Contract Should Cover",
+      "market": "international",
+      "audience": "Buyer about to sign with a development company",
+      "targetQueries": ["software development contract checklist", "who owns source code contract", "software development agreement clauses"],
+      "supports": "/international",
+      "status": "idea",
+      "notes": "General information only. Must say it is not legal advice."
+    },
+    {
+      "slug": "working-with-offshore-team-time-zones",
+      "title": "Working with a Development Team in Another Time Zone",
+      "market": "international",
+      "audience": "Client in Europe, the Gulf or the Americas working with a team in India",
+      "targetQueries": ["working with offshore development team time zone", "india time zone overlap", "remote development team communication"],
+      "supports": "/international",
+      "status": "idea"
+    },
+    {
+      "slug": "audit-trail-finance-records",
+      "title": "Audit Trails: The Records a Finance System Must Keep",
+      "market": "global",
+      "audience": "Finance lead or auditor specifying a system",
+      "targetQueries": ["audit trail finance system", "what is an audit trail accounting", "immutable financial records"],
+      "supports": "/solutions/audit-grade-expense-tracking-software",
+      "status": "idea"
+    },
+    {
+      "slug": "dealership-software-evaluation-guide",
+      "title": "Dealership Software: What to Evaluate Before You Buy",
+      "market": "global",
+      "audience": "Owner or general manager of a vehicle dealership",
+      "targetQueries": ["dealership management software evaluation", "car dealership software checklist", "dms for small dealership"],
+      "supports": "/services/dealership-workflow-software",
+      "status": "idea"
+    },
+    {
+      "slug": "custom-business-software-cost-drivers",
+      "title": "What Drives the Cost of Custom Business Software",
+      "market": "global",
+      "audience": "Buyer budgeting a custom project",
+      "targetQueries": ["custom software development cost", "how much does custom business software cost", "software project pricing factors"],
+      "supports": "/services/custom-business-software",
+      "status": "needs-facts",
+      "needs": "Founder to confirm which price ranges, if any, may be published for custom work, and in which currencies."
+    },
+    {
+      "slug": "hrms-for-small-teams-what-to-expect",
+      "title": "HRMS for Small Teams: What to Expect and What to Ask",
+      "market": "global",
+      "audience": "Owner of a team under 50 people choosing attendance and payroll software",
+      "targetQueries": ["hrms for small business", "attendance and payroll software small team", "free hrms small team"],
+      "supports": "/products/cortex",
+      "status": "needs-facts",
+      "needs": "Founder to confirm Cortex pricing, including whether it is free for up to 3 seats, and the current feature scope."
+    }
+  ]
+}

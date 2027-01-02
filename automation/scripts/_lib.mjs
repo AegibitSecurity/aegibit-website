@@ -92,8 +92,6 @@ export function recordRun(jobName, success, meta = {}) {
 // scripts don't have to think about it. Source: AUTOMATION_POLICY.md
 // §1 tier system.
 const JOB_TAXONOMY = {
-  "generate-blog-post":      { tier: "T0", category: "content"  },
-  "generate-seo-pages":      { tier: "T0", category: "seo"      },
   "seo-audit":               { tier: "T1", category: "seo"      },
   "ping-search-engines":     { tier: "T0", category: "seo"      },
   "lead-health-check":       { tier: "T0", category: "ops"      },

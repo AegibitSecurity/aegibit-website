@@ -23,7 +23,7 @@ import { blogPosts } from "@/content/blog-posts";
  * What's IN: every indexable surface.
  * What's OUT (by deliberate omission): internal/auth (/dashboard,
  * /admin, /login, /signup), and the noindex'd legacy/programmatic
- * collections (/services/*, /locations/*, /alternatives/*,
+ * collections (/services/*, /alternatives/*,
  * /use-cases/*, /industries/*, /integrations/*, /glossary/*) plus the
  * retired /products/voicecore (which 308-redirects to /products/aira).
  * Listing a noindex'd or redirecting URL here is a sitemap-vs-noindex
@@ -90,6 +90,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // Local SEO landing (pairs with the Kolkata Google Business Profile)
     entry("/website-development-company-kolkata", 0.9, "weekly"),
+
+    // Businesses outside India: how remote delivery, contracts and payment work
+    entry("/international", 0.85, "monthly"),
 
     // Brand chrome
     entry("/status", 0.5, "weekly"),

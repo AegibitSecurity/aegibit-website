@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   alternates: { canonical: `${SITE_URL}/blog` },
   openGraph: {
     title: "AEGIBIT Blog",
-    description: "Security insights and enterprise AI research from AEGIBIT.",
+    description: "Practical articles on business software, buying decisions and security from AEGIBIT Global Consulting.",
     url: `${SITE_URL}/blog`,
     type: "website",
     images: [{ url: `${SITE_URL}/opengraph-image`, width: 1200, height: 630 }],
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "AEGIBIT Blog",
-    description: "Security insights and enterprise AI research from AEGIBIT.",
+    description: "Practical articles on business software, buying decisions and security from AEGIBIT Global Consulting.",
     images: [`${SITE_URL}/opengraph-image`],
   },
 };
@@ -50,7 +50,7 @@ export default function BlogPage() {
         <section className="pt-40 pb-16 px-6 max-w-4xl mx-auto">
           <span className="mono-label text-[#F97316] block mb-6">Blog</span>
           <h1 className="text-[clamp(2rem,4vw,3.5rem)] font-bold text-white tracking-tight mb-12">
-            Insights &amp; research.
+            Practical guides for business software decisions.
           </h1>
 
           <div className="divide-y divide-[rgba(255,255,255,0.06)]">

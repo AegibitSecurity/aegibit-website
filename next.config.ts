@@ -62,6 +62,27 @@ const nextConfig: NextConfig = {
   // the file behind it changes.
   async redirects() {
     return [
+      // Retired 2027-01: five articles about the discontinued voice
+      // product. Their claims could not be evidenced, so they were
+      // removed and their addresses point at the blog index.
+      ...[
+        "voice-assistants-biggest-security-risk",
+        "zero-trust-voice-authentication-complete-guide",
+        "rbac-voice-commands-per-command-permissions",
+        "soc2-compliance-ai-voice-platforms",
+        "india-dpdp-act-voice-data-residency",
+      ].map((slug) => ({ source: `/blog/${slug}`, destination: "/blog", permanent: true })),
+      // Retired 2027-01: thirty templated city pages. Kolkata goes to the
+      // real local page, other Indian cities to services, and every city
+      // outside India to the one honest page for international clients.
+      { source: "/locations/website-development-kolkata", destination: "/website-development-company-kolkata", permanent: true },
+      ...["ahmedabad", "bangalore", "chennai", "delhi", "hyderabad", "mumbai", "pune"].map((city) => ({
+        source: `/locations/website-development-${city}`,
+        destination: "/services",
+        permanent: true,
+      })),
+      { source: "/locations", destination: "/international", permanent: true },
+      { source: "/locations/:path*", destination: "/international", permanent: true },
       {
         source: "/download/cortex-android",
         destination:

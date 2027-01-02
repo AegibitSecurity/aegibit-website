@@ -36,6 +36,7 @@ export function buildLlmsTxt(site: string = SITE_URL): string {
     "## Services",
     ...SERVICES.map((s) => link(s.title, `/services/${s.slug}`, s.intro)),
     link("Website development in Kolkata", "/website-development-company-kolkata", "Company websites for businesses in Kolkata and beyond."),
+    link("International clients", "/international", "How AEGIBIT works with businesses outside India: remote delivery from Kolkata, English, IST (UTC+5:30), written agreements, payment by international bank transfer."),
     "",
     "## Pricing",
     link("Pricing", "/pricing", "Published plan prices and pricing questions."),

@@ -137,6 +137,19 @@ export interface AcquisitionSummary {
   ai_assistants: Array<{ host: string; visitors: number; enquiries: number }>;
   countries: Array<{ country: string; visitors: number; enquiries: number }>;
   landing_pages: Array<{ page: string; visitors: number; enquiries: number }>;
+  /** Visitors who arrived on an article or guide, and the enquiries they sent. */
+  content: { visitors: number; enquiries: number };
+  content_pages: Array<{ page: string; visitors: number; enquiries: number }>;
+}
+
+/** Sections written to be found through search and AI assistants. */
+const CONTENT_PREFIXES = ["/blog/", "/glossary/", "/compare/", "/solutions/"];
+const CONTENT_PAGES = new Set(["/international", "/ai-agent-security"]);
+
+/** True when a landing page is an article, guide, comparison or reference page. */
+export function isContentPage(page: string): boolean {
+  const path = page.split("?")[0].replace(/\/+$/, "") || "/";
+  return CONTENT_PAGES.has(path) || CONTENT_PREFIXES.some((prefix) => path.startsWith(prefix));
 }
 
 function pct(part: number, whole: number): number {
@@ -222,6 +235,8 @@ export function summarizeAcquisition(
     })
     .sort((a, b) => b.visitors - a.visitors);
 
+  const contentRows = [...byPage].filter(([page]) => isContentPage(page)).map(([page, r]) => ({ page, ...r }));
+
   return {
     visitors: visitors.length,
     enquiries: leads.length,
@@ -230,5 +245,7 @@ export function summarizeAcquisition(
     ai_assistants: top([...byAi].map(([host, r]) => ({ host, ...r })), limit),
     countries: top([...byCountry].map(([country, r]) => ({ country, ...r })), limit),
     landing_pages: top([...byPage].map(([page, r]) => ({ page, ...r })), limit),
+    content: contentRows.reduce((sum, r) => ({ visitors: sum.visitors + r.visitors, enquiries: sum.enquiries + r.enquiries }), { visitors: 0, enquiries: 0 }),
+    content_pages: top(contentRows, limit),
   };
 }

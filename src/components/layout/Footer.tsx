@@ -33,6 +33,7 @@ const COLS = {
     { label:"Careers", href:"/careers" },
     { label:"Press",   href:"/press"   },
     { label:"Web Development Kolkata", href:"/website-development-company-kolkata" },
+    { label:"International Clients", href:"/international" },
   ],
   Legal: [
     { label:"Privacy",       href:"/privacy" },
