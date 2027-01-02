@@ -33,18 +33,16 @@ This policy defines what AEGIS upgrades autonomously, on what cadence, and with 
 
 ## 2. DAILY AUTOMATIONS (run every 24h)
 
-### 2.1 Content Engine (T0)
-- Generate **1 SEO blog post** on a security/dev topic from the topic queue
-- Publish to `/aegibit/src/content/blog/`
-- Update sitemap, ping Google Search Console
-- Post link to LinkedIn/X via webhook
+### 2.1 Content Engine (retired as an automation, 2027-01)
+- Nothing is generated or published automatically.
+- Articles are drafted one at a time in a pull request, pass the editorial
+  gate in the Test check, and go live only when the founder merges.
+- The workflow is described in `automation/CONTENT_ENGINE.md`.
 
-### 2.2 Programmatic SEO (T0)
-- Generate **5 new pages** from templates:
-  - `/services/website-development-for-[industry]`
-  - `/services/app-development-[platform]`
-  - `/website-development-[city]`
-- Use industry/city seed lists, fill template, commit, deploy
+### 2.2 Programmatic SEO (retired, 2027-01)
+- Templated industry, platform and city pages are no longer generated.
+- The generated pages were removed because they repeated claims that
+  could not be evidenced. Their addresses redirect to real pages.
 
 ### 2.3 Lead Pipeline Health (T0)
 - Run analytics query on Supabase
