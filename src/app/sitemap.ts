@@ -22,10 +22,8 @@ import { blogPosts } from "@/content/blog-posts";
  *
  * What's IN: every indexable surface.
  * What's OUT (by deliberate omission): internal/auth (/dashboard,
- * /admin, /login, /signup), and the noindex'd legacy/programmatic
- * collections (/alternatives/*, /use-cases/*, /industries/*,
- * /integrations/*) plus the
- * retired /products/voicecore (which 308-redirects to /products/aira).
+ * /admin, /login, /signup), and the retired /products/voicecore
+ * (which 308-redirects to /products/aira).
  * Listing a noindex'd or redirecting URL here is a sitemap-vs-noindex
  * contradiction that wastes crawl budget, so they stay out.
  */

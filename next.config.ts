@@ -93,6 +93,18 @@ const nextConfig: NextConfig = {
         destination: "/services",
         permanent: true,
       })),
+      // Retired 2027-01: four page collections written for the
+      // discontinued voice product. Each address points at the nearest
+      // page that describes what we offer today.
+      ...[
+        ["alternatives", "/compare"],
+        ["industries", "/solutions"],
+        ["use-cases", "/solutions"],
+        ["integrations", "/services/custom-business-software"],
+      ].flatMap(([section, destination]) => [
+        { source: `/${section}`, destination, permanent: true },
+        { source: `/${section}/:path*`, destination, permanent: true },
+      ]),
       {
         source: "/download/cortex-android",
         destination:
