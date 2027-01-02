@@ -23,6 +23,8 @@ interface Data {
   ai_assistants: Array<Row & { host: string }>;
   countries: Array<Row & { country: string }>;
   landing_pages: Array<Row & { page: string }>;
+  content?: Row;
+  content_pages?: Array<Row & { page: string }>;
 }
 
 const WINDOWS = [
@@ -201,6 +203,12 @@ export default function AcquisitionDashboard() {
             note="The first page of each visit."
             head="Page"
             rows={data.landing_pages.map((r) => ({ name: r.page, visitors: r.visitors, enquiries: r.enquiries }))}
+          />
+          <Table
+            title="Articles and guides"
+            note={`Visits that began on an article, guide, comparison or reference page: ${data.content?.visitors ?? 0} visitors, ${data.content?.enquiries ?? 0} enquiries in this period.`}
+            head="Page"
+            rows={(data.content_pages ?? []).map((r) => ({ name: r.page, visitors: r.visitors, enquiries: r.enquiries }))}
           />
         </div>
       )}

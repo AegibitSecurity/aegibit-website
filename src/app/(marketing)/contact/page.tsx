@@ -24,7 +24,7 @@ export default function ContactPage() {
         </div>
         <section className="max-w-2xl mx-auto mt-16 space-y-6 text-zinc-300 leading-relaxed" aria-labelledby="enquiry-next">
           <h2 id="enquiry-next" className="text-2xl text-white">What happens after your enquiry?</h2>
-          <p>AEGIBIT Global Consulting is based in Kolkata, India. We review your workflow, users, existing systems and target timeline, then discuss product fit or the scope of a custom project. International project enquiries are welcome.</p>
+          <p>AEGIBIT Global Consulting is based in Kolkata, India. We review your workflow, users, existing systems and target timeline, then discuss product fit or the scope of a custom project. International project enquiries are welcome; see <Link href="/international" className="text-orange-400 underline underline-offset-4">how we work with clients outside India</Link>.</p>
           <h2 className="text-xl text-white">What should you include?</h2>
           <p>Describe the process you want to improve, the roles and branches involved, and any integrations. Please leave out passwords, financial records and customer personal data.</p>
           <h2 className="text-xl text-white">How do we agree the work?</h2>

@@ -30,47 +30,6 @@ jobs:
             echo "paused=false" >> $GITHUB_OUTPUT
           fi
 
-  content-engine:
-    needs: killswitch
-    if: needs.killswitch.outputs.paused == 'false' && vars.ENABLE_CONTENT_DRAFTS == 'true'
-    runs-on: ubuntu-latest
-    # P2-S4: every withJob() invocation now writes a row to the
-    # agent_actions audit table via /api/admin/agent-actions. Both env
-    # vars below feed the audit call. If either is missing the audit
-    # silently no-ops — the agent itself keeps running.
-    env:
-      SITE_URL:         https://www.aegibit.com
-      DASHBOARD_SECRET: ${{ secrets.DASHBOARD_SECRET }}
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
-        with: { node-version: "20", cache: "npm" }
-      - run: npm ci
-      - run: node automation/scripts/generate-blog-post.mjs
-      - run: node automation/scripts/generate-seo-pages.mjs --count=5
-      - name: Open PR with daily content drop
-        id: cpr
-        uses: peter-evans/create-pull-request@v8
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          commit-message: "chore(automation): daily content drop"
-          author: "AEGIS Bot <contact@aegibit.com>"
-          committer: "AEGIS Bot <contact@aegibit.com>"
-          branch: automation/daily-content
-          delete-branch: true
-          draft: true
-          title: "chore(automation): daily content draft ${{ github.run_id }}"
-          body: |
-            Draft content for editorial review. Verify claims, duplication, intent and sources before publishing.
-
-            - 1 new blog post
-            - Up to 5 new programmatic SEO pages
-
-            Human review required. A successful build does not validate factual claims.
-          labels: |
-            automation
-            content-drop
-
   seo-watch:
     needs: killswitch
     if: needs.killswitch.outputs.paused == 'false'

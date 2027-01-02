@@ -29,6 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       url: postUrl,
       publishedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
       images: [{ url: `${SITE_URL}/opengraph-image`, width: 1200, height: 630 }],
     },
     twitter: {
@@ -62,14 +63,8 @@ export default async function BlogPost({ params }: Props) {
         description: post.description,
         url: postUrl,
         datePublished: post.date,
-        dateModified: post.date,
-        author: {
-          "@type": post.author.name === "AEGIBIT Security Team" ? "Organization" : "Person",
-          name: post.author.name,
-          ...(post.author.name === "AEGIBIT Security Team"
-            ? { parentOrganization: { "@type": "Organization", name: "AEGIBIT Global Consulting", url: SITE_URL } }
-            : { jobTitle: post.author.title }),
-        },
+        dateModified: post.updated ?? post.date,
+        author: { "@type": "Organization", name: post.author.name, url: SITE_URL },
         publisher: {
           "@type": "Organization",
           name: "AEGIBIT Global Consulting",
@@ -159,6 +154,22 @@ export default async function BlogPost({ params }: Props) {
             })}
           </article>
 
+          {/* Next steps: internal pages this article leads to */}
+          {post.links && post.links.length > 0 && (
+            <nav aria-label="Related pages" className="mb-14 p-6 rounded-sm border border-[rgba(255,255,255,0.06)] bg-[#0A0A0A]">
+              <h2 className="text-lg font-semibold text-white mb-4">Where to go next</h2>
+              <ul className="space-y-3">
+                {post.links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="inline-flex items-center gap-2 text-sm text-[#F97316] hover:text-[#FB923C] transition-colors">
+                      {l.label} <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+
           {/* FAQ */}
           <div className="mb-14">
             <h2 className="text-xl font-bold text-white mb-6">Frequently Asked Questions</h2>
@@ -180,7 +191,7 @@ export default async function BlogPost({ params }: Props) {
             <div>
               <p className="text-white font-semibold text-sm mb-1">{post.author.name}</p>
               <p className="text-[#52525B] text-xs mb-2">{post.author.title}</p>
-              <p className="text-[#A1A1AA] text-xs leading-relaxed">The AEGIBIT Security Research team covers enterprise voice security, Zero Trust architecture, and compliance frameworks for regulated industries across India.</p>
+              <p className="text-[#A1A1AA] text-xs leading-relaxed">AEGIBIT Global Consulting is a software company in Kolkata, India. It builds business applications, websites and its own products, including PayMint and Cortex. Articles are written from that work and reviewed before publication.</p>
             </div>
           </div>
 
