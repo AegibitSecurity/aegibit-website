@@ -87,6 +87,10 @@ export function Navbar() {
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           className="fixed inset-x-0 top-[68px] z-40 glass-nav border-b border-[rgba(255,255,255,0.06)] md:hidden"
+          // Near-opaque panel: the blur alone is not enough on phones where
+          // backdrop-filter is unavailable or switched off (battery saver,
+          // some Android browsers), and page text showed through the menu.
+          style={{ background: "rgba(0,0,0,0.96)" }}
         >
           <div className="px-6 py-5 flex flex-col gap-1">
             {NAV_LINKS.map(l => (

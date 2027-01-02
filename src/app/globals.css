@@ -153,8 +153,8 @@
 /* Glass nav */
 .glass-nav {
   background: rgba(0,0,0,0.7);
-  backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
 }
 
 /* Card hover lift */
