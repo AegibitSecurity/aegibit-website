@@ -83,6 +83,16 @@ const nextConfig: NextConfig = {
       })),
       { source: "/locations", destination: "/international", permanent: true },
       { source: "/locations/:path*", destination: "/international", permanent: true },
+      // Retired 2027-01: forty-five templated service pages (one per
+      // industry and per mobile platform) that repeated claims we cannot
+      // evidence. Their addresses point at the real services page.
+      { source: "/services/app-development-for-:industry", destination: "/services", permanent: true },
+      { source: "/services/website-development-for-:industry", destination: "/services", permanent: true },
+      ...["android", "ios", "flutter", "react-native", "cross-platform"].map((platform) => ({
+        source: `/services/${platform}-app-development`,
+        destination: "/services",
+        permanent: true,
+      })),
       {
         source: "/download/cortex-android",
         destination:
