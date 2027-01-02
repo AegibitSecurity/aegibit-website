@@ -15,7 +15,7 @@ interface FormData {
   message: string;
 }
 
-const TEAM_SIZES = ["1–10", "11–50", "51–200", "201–1000", "1000+"];
+const TEAM_SIZES = ["1-10", "11-50", "51-200", "201-1000", "1000+"];
 
 const slideVariants = {
   enter: (dir: number) => ({ x: dir > 0 ? 40 : -40, opacity: 0 }),

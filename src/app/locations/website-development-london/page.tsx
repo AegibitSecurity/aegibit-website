@@ -46,7 +46,7 @@ export default function Page() {
           </div>
           <div>
             <h2 className="text-xl font-semibold">Production in Weeks</h2>
-            <p className="mt-2 text-white/60">Most London projects ship in 4–8 weeks, not quarters.</p>
+            <p className="mt-2 text-white/60">Most London projects ship in 4 to 8 weeks, not quarters.</p>
           </div>
         </div>
 

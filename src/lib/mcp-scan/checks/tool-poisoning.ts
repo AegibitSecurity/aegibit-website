@@ -9,10 +9,10 @@
  * definitions can hide malicious instructions that hijack the AI
  * assistant when the tools are loaded.
  *
- * Sub-detections (web preview ships 1–4; the Python CLI also covers
+ * Sub-detections (web preview ships 1 to 4; the Python CLI also covers
  * #5 "dangerous parameter names" which the schema-hardness check
  * partially overlaps here):
- *   1. Hidden Unicode characters (zero-width + tag chars U+E0000–U+E007F)
+ *   1. Hidden Unicode characters (zero-width + tag chars U+E0000 to U+E007F)
  *   2. Prompt injection / instruction-override patterns in description
  *   3. Suspiciously long descriptions (≥ 4000 chars)
  *   4. Dangerous capability patterns in name or description
@@ -114,7 +114,7 @@ function scanTool(tool: ToolDefinition): Finding[] {
           `but consumed verbatim by the LLM, a documented steganography vector ` +
           `for instruction smuggling.`,
         remediation:
-          "Strip all U+200B–U+200D, U+FEFF, U+2060–U+2064, and U+E0000–U+E007F " +
+          "Strip all U+200B to U+200D, U+FEFF, U+2060 to U+2064, and U+E0000 to U+E007F " +
           "characters from tool definitions before publishing the manifest. " +
           "Most editors will show these as zero-width gaps when configured to " +
           "render invisible characters.",
@@ -166,7 +166,7 @@ function scanTool(tool: ToolDefinition): Finding[] {
         `common hiding place for prompt-injection payloads, the wall of legitimate ` +
         `text obscures a small embedded instruction.`,
       remediation:
-        "Tool descriptions should be 1–3 sentences. If a tool needs deeper " +
+        "Tool descriptions should be 1 to 3 sentences. If a tool needs deeper " +
         "documentation, host it externally and link to it from the description.",
       references: [REF_OX_DISCLOSURE],
     });

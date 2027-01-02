@@ -28,9 +28,9 @@ const ROLES = [
 
 const BRANCH_RANGES = [
   '1 branch',
-  '2–5 branches',
-  '6–15 branches',
-  '16–50 branches',
+  '2-5 branches',
+  '6-15 branches',
+  '16-50 branches',
   '50+ branches',
 ];
 
