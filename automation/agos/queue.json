@@ -1,6 +1,19 @@
 {
  "items": [
   {
+   "id": "coverage-alternatives",
+   "title": "Build real content for /alternatives and lift its noindex",
+   "worker": "geo",
+   "capability": "geo-optimization",
+   "priority": 90,
+   "confidence": 40,
+   "etaMinutes": 90,
+   "status": "awaiting-approval",
+   "firstSeen": "2026-08-04T14:34:06.625Z",
+   "updatedAt": "2027-01-02T09:20:26.201Z",
+   "timesProposed": 2
+  },
+  {
    "id": "coverage-glossary",
    "title": "Build real content for /glossary and lift its noindex",
    "worker": "geo",
@@ -12,18 +25,6 @@
    "updatedAt": "2026-08-04T15:44:50.828Z",
    "timesProposed": 1,
    "note": "13 reference-grade primers shipped (PR #251), noindex lifted, sitemap + KB updated. Measurement window opens at first GSC indexation."
-  },
-  {
-   "id": "coverage-alternatives",
-   "title": "Build real content for /alternatives and lift its noindex",
-   "worker": "geo",
-   "priority": 85,
-   "confidence": 40,
-   "etaMinutes": 90,
-   "status": "awaiting-approval",
-   "firstSeen": "2026-08-04T14:34:06.625Z",
-   "updatedAt": "2026-08-04T14:34:06.625Z",
-   "timesProposed": 1
   }
  ]
 }
