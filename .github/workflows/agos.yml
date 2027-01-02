@@ -2,7 +2,10 @@
 #
 # Nightly loop: observe -> decide (scored, policy-gated, ledgered) ->
 # act (only "auto"-cleared actions, inside existing guardrails) ->
-# morning executive briefing committed to the repo.
+# morning executive briefing committed to a rolling branch
+# (automation/agos-state) with one open pull request. main is protected,
+# so nothing is pushed to it directly; merge the pull request to keep
+# the ledger on main. Unmerged nights keep accumulating on the branch.
 #
 # Founder-gated actions never execute here; they appear in the
 # briefing's "Awaiting your approval" section. Kill switch: the
@@ -17,6 +20,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   agos:
@@ -25,6 +29,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
 
       - name: Respect the kill switch
         run: |
@@ -38,6 +43,9 @@ jobs:
         with:
           node-version: 20
 
+      - name: Continue from the rolling state branch
+        run: bash automation/scripts/automation-pr.sh prepare automation/agos-state agos-bot
+
       - name: Observe, decide, act, report
         run: node automation/agos/run.mjs
 
@@ -49,14 +57,12 @@ jobs:
             echo "Not Monday, learning engine sleeps."
           fi
 
-      - name: Commit ledger, briefing, and any refreshed knowledge
+      - name: Publish ledger, briefing, and any refreshed knowledge as a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.name "agos-bot"
-          git config user.email "contact@aegibit.com"
-          git add automation/agos/decisions.jsonl automation/agos/queue.json automation/reports/ src/data/aira-kb.json || true
-          if git diff --cached --quiet; then
-            echo "No changes to commit."
-            exit 0
-          fi
-          git commit -m "chore(agos): nightly decisions, briefing, knowledge refresh"
-          git push
+          bash automation/scripts/automation-pr.sh publish automation/agos-state \
+            "chore(agos): decisions ledger and briefings" \
+            "Nightly AGOS output: decisions ledger, work queue and morning briefings. No site code changes. New nights are added to this pull request until it is merged." \
+            "chore(agos): nightly decisions, briefing, knowledge refresh" \
+            automation/agos/decisions.jsonl automation/agos/queue.json automation/reports src/data/aira-kb.json

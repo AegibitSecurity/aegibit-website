@@ -17,12 +17,15 @@ on:
 permissions:
   contents: write
   issues: write
+  pull-requests: write
 
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Look up current detection stats
         id: vt
@@ -32,7 +35,20 @@ jobs:
           set -euo pipefail
           SHA=$(grep -oP 'APK_SHA256 = "\K[0-9a-f]{64}' src/app/products/cortex/install/page.tsx)
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
-          RESP=$(curl -sf -H "x-apikey: $VT_API_KEY" "https://www.virustotal.com/api/v3/files/$SHA")
+          # Capture the HTTP status instead of failing blindly: a 404 means
+          # VirusTotal has no report for this exact file yet (a new APK that
+          # nobody has uploaded there), which is not a job failure.
+          CODE=$(curl -s -o vt.json -w '%{http_code}' -H "x-apikey: $VT_API_KEY" "https://www.virustotal.com/api/v3/files/$SHA")
+          if [ "$CODE" = "404" ]; then
+            echo "::warning::VirusTotal has no report yet for the current APK ($SHA). Upload the released file at virustotal.com to get one."
+            echo "flagged=unscanned" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$CODE" != "200" ]; then
+            echo "::error::VirusTotal lookup failed with HTTP $CODE (401 or 403 usually means the VT_API_KEY secret needs replacing)."
+            exit 1
+          fi
+          RESP=$(cat vt.json)
           MAL=$(echo "$RESP" | jq '.data.attributes.last_analysis_stats.malicious')
           SUS=$(echo "$RESP" | jq '.data.attributes.last_analysis_stats.suspicious')
           TOTAL=$(echo "$RESP" | jq '[.data.attributes.last_analysis_stats[]] | add')
@@ -49,6 +65,10 @@ jobs:
           BASELINE_FILE=automation/vt-baseline.txt
           BASELINE=$(cat "$BASELINE_FILE" 2>/dev/null || echo "unknown")
           CURRENT="${{ steps.vt.outputs.flagged }}"
+          if [ "$CURRENT" = "unscanned" ]; then
+            echo "No VirusTotal report for this file yet. Nothing to compare."
+            exit 0
+          fi
           if [ "$CURRENT" = "$BASELINE" ]; then
             echo "No change ($CURRENT flagged). Done."
             exit 0
@@ -63,9 +83,11 @@ jobs:
           fi
           gh issue create --title "$TITLE" --body "$BODY" --label "vt-watch" || \
             gh issue create --title "$TITLE" --body "$BODY"
+          # main is protected, so the new baseline goes through a pull request.
+          bash automation/scripts/automation-pr.sh prepare automation/vt-baseline vt-watch
           echo "$CURRENT" > "$BASELINE_FILE"
-          git config user.name "vt-watch"
-          git config user.email "actions@aegibit.com"
-          git add "$BASELINE_FILE"
-          git commit -m "vt-watch: baseline $BASELINE -> $CURRENT"
-          git push
+          bash automation/scripts/automation-pr.sh publish automation/vt-baseline \
+            "vt-watch: baseline $BASELINE -> $CURRENT" \
+            "VirusTotal detection count for the shipped Cortex APK changed. This records the new baseline so the alert fires once. See the linked issue for the report." \
+            "vt-watch: baseline $BASELINE -> $CURRENT" \
+            "$BASELINE_FILE"

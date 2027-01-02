@@ -53,7 +53,9 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with: { node-version: "20" }
-      - run: npm audit fix --only=prod || true
+      # Patch development tools too (test runner, build tooling). The daily
+      # security gate counts every dependency, so a prod-only fix left it red.
+      - run: npm audit fix || true
       - uses: peter-evans/create-pull-request@v8
         with:
           commit-message: "fix(security): npm audit fix"

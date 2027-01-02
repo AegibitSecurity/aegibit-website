@@ -1,0 +1,10 @@
+# Reviewed false positives for the secret scan. Each line is one exact
+# finding (commit:file:rule:line), so any NEW match still fails the scan.
+#
+# IndexNow key. Public by design: search engines fetch it from
+# https://www.aegibit.com/<key>.txt to verify site ownership.
+3261a69273b7df1e638ced9b0cc3d823624da5ac:src/lib/indexnow.ts:generic-api-key:19
+3261a69273b7df1e638ced9b0cc3d823624da5ac:automation/scripts/ping-search-engines.mjs:generic-api-key:20
+# Placeholder Stripe-style key inside a unit test. It exists to prove the
+# MCP scanner flags hardcoded credentials. It is not a real key.
+f2461e24162faad65557acd256f2d8b4ef8145b5:src/lib/mcp-scan/scan.test.ts:stripe-access-token:250
